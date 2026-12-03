@@ -218,6 +218,7 @@
         </service>
         <service id="Warexo\Core\Checkout\Cart\ProductOptionCartCollector">
             <argument type="service" id="product.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Product\Cart\ProductGateway"/>
             <tag name="shopware.cart.collector" priority="4901"/>
         </service>
         <service id="Warexo\Core\Checkout\Cart\ProductOptionCartProcessor">

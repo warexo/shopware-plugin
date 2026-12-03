@@ -7,7 +7,9 @@ use Shopware\Core\Checkout\Cart\CartBehavior;
 use Shopware\Core\Checkout\Cart\CartDataCollectorInterface;
 use Shopware\Core\Checkout\Cart\LineItem\CartDataCollection;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
+use Shopware\Core\Content\Product\Cart\ProductGatewayInterface;
 use Shopware\Core\Content\Product\ProductEntity;
+use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
@@ -17,16 +19,18 @@ use Warexo\Core\Content\ProductOption\WarexoProductOptionEntity;
 
 class ProductOptionCartCollector implements CartDataCollectorInterface
 {
-    private EntityRepository $productRepository;
+    public const PRODUCT_DATA_KEY = 'warexoProductOptionProducts';
 
-    public function __construct(EntityRepository $productRepository)
-    {
-        $this->productRepository = $productRepository;
+    public function __construct(
+        private readonly EntityRepository $productRepository,
+        private readonly ProductGatewayInterface $productGateway
+    ) {
     }
 
     public function collect(CartDataCollection $data, Cart $original, SalesChannelContext $context, CartBehavior $behavior): void
     {
         $selections = [];
+        $missingProductIds = [];
 
         $lineItems = $original->getLineItems()->filterType(LineItem::PRODUCT_LINE_ITEM_TYPE);
 
@@ -44,8 +48,7 @@ class ProductOptionCartCollector implements CartDataCollectorInterface
 
             $lineSelection = [];
             /** @var WarexoProductOptionEntity $option */
-            foreach($options as $option)
-            {
+            foreach ($options as $option) {
                 if (!isset($selectedOptions[$option->getId()])) {
                     continue;
                 }
@@ -58,23 +61,43 @@ class ProductOptionCartCollector implements CartDataCollectorInterface
                 $lineSelection[] = [
                     'option' => $option->getName(),
                     'value' => $value->getName(),
-                    'surcharge' => $value->getSurcharge()
+                    'surcharge' => $value->getSurcharge(),
                 ];
             }
 
-            if (count($lineSelection)){
+            if ($lineSelection !== []) {
                 $selections[$lineItem->getId()] = $lineSelection;
+
+                $referencedId = $lineItem->getReferencedId();
+                if ($referencedId !== null
+                    && !DecimalQuantityCartData::has($data, $lineItem)
+                    && !$data->get('product-' . $referencedId) instanceof SalesChannelProductEntity
+                ) {
+                    $missingProductIds[$referencedId] = $referencedId;
+                }
             }
         }
         $data->set('optionValueSelections', $selections);
+
+        // Shopware can reuse persisted price definitions without loading product data.
+        // Keep any additional products separate from the core collector's data.
+        $products = [];
+        if ($missingProductIds !== []) {
+            foreach ($this->productGateway->get(array_values($missingProductIds), $context) as $product) {
+                if ($product instanceof SalesChannelProductEntity) {
+                    $products[$product->getId()] = $product;
+                }
+            }
+        }
+        $data->set(self::PRODUCT_DATA_KEY, $products);
     }
 
-    private function getLineItemProduct(LineItem $lineItem, SalesChannelContext $context) : ProductEntity
+    private function getLineItemProduct(LineItem $lineItem, SalesChannelContext $context): ProductEntity
     {
         $criteria = new Criteria([$lineItem->getReferencedId()]);
         $criteria->addAssociation('warexoProductOptions');
         $criteria->addAssociation('warexoProductOptions.productOptionValues');
-        $product = $this->productRepository->search($criteria, $context->getContext())->first();
+        $product = $this->productRepository->search($criteria, $context->getContext())->getEntities()->first();
         if ($product instanceof ProductEntity) {
             return $product;
         }

@@ -48,7 +48,10 @@ class ProductOptionCartProcessor implements CartProcessorInterface
                 continue;
             }
 
-            $businessUnitPrice = $this->resolveBusinessUnitPrice($data, $lineItem, $price->getUnitPrice());
+            $businessUnitPrice = $this->resolveBusinessUnitPrice($data, $lineItem);
+            if ($businessUnitPrice === null) {
+                continue;
+            }
             $businessUnitPrice += $this->resolveCustomFormUnitSurcharge($data, $lineItem);
 
             $surcharge = 0.0;
@@ -101,7 +104,7 @@ class ProductOptionCartProcessor implements CartProcessorInterface
         }
     }
 
-    private function resolveBusinessUnitPrice(CartDataCollection $data, LineItem $lineItem, float $fallback): float
+    private function resolveBusinessUnitPrice(CartDataCollection $data, LineItem $lineItem): ?float
     {
         $businessUnitPrices = $data->get(DecimalQuantityCartData::BUSINESS_UNIT_PRICE_DATA_KEY);
         if (is_array($businessUnitPrices) && isset($businessUnitPrices[$lineItem->getId()]) && is_numeric($businessUnitPrices[$lineItem->getId()])) {
@@ -110,12 +113,17 @@ class ProductOptionCartProcessor implements CartProcessorInterface
 
         $referencedId = $lineItem->getReferencedId();
         if ($referencedId === null) {
-            return $fallback;
+            return null;
         }
 
         $product = $data->get('product-' . $referencedId);
         if (!$product instanceof SalesChannelProductEntity) {
-            return $fallback;
+            $products = $data->get(ProductOptionCartCollector::PRODUCT_DATA_KEY);
+            $product = is_array($products) ? ($products[$referencedId] ?? null) : null;
+        }
+
+        if (!$product instanceof SalesChannelProductEntity) {
+            return null;
         }
 
         return $this->resolveLineItemPrice($product, $lineItem)->getUnitPrice();
