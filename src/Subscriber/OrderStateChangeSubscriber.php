@@ -2,6 +2,7 @@
 
 namespace Warexo\Subscriber;
 
+use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionEntity;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -38,9 +39,9 @@ class OrderStateChangeSubscriber implements EventSubscriberInterface
 
         $orderTransaction = $this->transactionRepository
             ->search($criteria, $event->getContext())
-            ->first();
+            ->getEntities()->first();
 
-        if ($orderTransaction && $orderTransaction->getOrder()) {
+        if ($orderTransaction instanceof OrderTransactionEntity && $orderTransaction->getOrder()) {
             $orderId = $orderTransaction->getOrder()->getId();
             $this->orderRepository->update([
                 [

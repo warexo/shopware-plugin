@@ -3,7 +3,8 @@
 namespace Warexo\Core\Framework\DataAbstractionLayer\FieldSerializer;
 
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Field;
-use Shopware\Core\Framework\DataAbstractionLayer\FieldSerializer\AbstractFieldSerializer;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\AllowHtml;
+use Shopware\Core\Framework\DataAbstractionLayer\FieldSerializer\FieldSerializerInterface;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\DataStack\KeyValuePair;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\EntityExistence;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\WriteParameterBag;
@@ -12,13 +13,18 @@ use Shopware\Core\Framework\DataAbstractionLayer\Write\WriteParameterBag;
  * Shopware uses strip_tags to sanitize HTML in the backend.
  * As this strips less than chars not followed by a space we will add a space if needed
  */
-class StringFieldSerializer extends AbstractFieldSerializer
+class StringFieldSerializer implements FieldSerializerInterface
 {
-    private AbstractFieldSerializer $decorated;
+    private FieldSerializerInterface $decorated;
 
-    public function __construct(AbstractFieldSerializer $decorated)
+    public function __construct(FieldSerializerInterface $decorated)
     {
         $this->decorated = $decorated;
+    }
+
+    public function normalize(Field $field, array $data, WriteParameterBag $parameters): array
+    {
+        return $this->decorated->normalize($field, $data, $parameters);
     }
 
     public function encode(

@@ -4,7 +4,7 @@ namespace Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValueTranslat
 
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
 use Shopware\Core\Framework\DataAbstractionLayer\TranslationEntity;
-use Warexo\Core\Content\ProductOptionValue\ProductOptionValueEntity;
+use Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValue\WarexoProductOptionValueEntity;
 
 class WarexoProductOptionValueTranslationEntity extends TranslationEntity
 {
@@ -12,7 +12,7 @@ class WarexoProductOptionValueTranslationEntity extends TranslationEntity
 
     protected string $productOptionValueId;
 
-    protected ProductOptionValueEntity $productOptionValue;
+    protected ?WarexoProductOptionValueEntity $productOptionValue = null;
 
     protected ?string $name;
 
@@ -28,12 +28,12 @@ class WarexoProductOptionValueTranslationEntity extends TranslationEntity
         $this->productOptionValueId = $productOptionValueId;
     }
 
-    public function getProductOptionValue(): ProductOptionValueEntity
+    public function getProductOptionValue(): ?WarexoProductOptionValueEntity
     {
         return $this->productOptionValue;
     }
 
-    public function setProductOptionValue(ProductOptionValueEntity $productOptionValue): void
+    public function setProductOptionValue(?WarexoProductOptionValueEntity $productOptionValue): void
     {
         $this->productOptionValue = $productOptionValue;
     }

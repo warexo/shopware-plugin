@@ -53,10 +53,7 @@ class ProductWrittenSubscriber implements EventSubscriberInterface
                     continue;
                 }
 
-                $primaryKey = $result->getPrimaryKey();
-                if (is_string($primaryKey)) {
-                    $ids[] = $primaryKey;
-                }
+                $ids[] = $result->getPrimaryKey();
             }
 
             $this->syncDecimalExtensionValues($ids, $event->getContext());
@@ -99,10 +96,7 @@ class ProductWrittenSubscriber implements EventSubscriberInterface
         $extensionIds = [];
 
         foreach ($event->getWriteResults() as $result) {
-            $primaryKey = $result->getPrimaryKey();
-            if (is_string($primaryKey)) {
-                $extensionIds[] = $primaryKey;
-            }
+            $extensionIds[] = $result->getPrimaryKey();
         }
 
         $extensionIds = array_values(array_unique(array_filter($extensionIds)));

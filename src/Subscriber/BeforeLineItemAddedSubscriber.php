@@ -43,18 +43,16 @@ class BeforeLineItemAddedSubscriber implements EventSubscriberInterface
 
         $lineItems = $request->request->all('lineItems');
 
-        if (is_array($lineItems)) {
-            foreach ($lineItems as $key => $item) {
-                if (!is_array($item) || $lineItem->getId() !== $key || !isset($item['warexoProductOptions'])) {
-                    continue;
-                }
-
-                $cart = $event->getCart();
-                $cart->remove($lineItem->getId());
-                $lineItem->setId(md5($lineItem->getId() . implode('|', array_values($item['warexoProductOptions']))));
-                $lineItem->setPayloadValue('warexoProductOptions', $item['warexoProductOptions']);
-                $cart->add($lineItem);
+        foreach ($lineItems as $key => $item) {
+            if (!is_array($item) || $lineItem->getId() !== $key || !isset($item['warexoProductOptions'])) {
+                continue;
             }
+
+            $cart = $event->getCart();
+            $cart->remove($lineItem->getId());
+            $lineItem->setId(md5($lineItem->getId() . implode('|', array_values($item['warexoProductOptions']))));
+            $lineItem->setPayloadValue('warexoProductOptions', $item['warexoProductOptions']);
+            $cart->add($lineItem);
         }
 
         if (!$this->isDecimalQuantityEnabled($request, $this->resolveEventSalesChannelContext($event))) {

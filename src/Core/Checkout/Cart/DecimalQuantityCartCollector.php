@@ -73,15 +73,7 @@ class DecimalQuantityCartCollector implements CartDataCollectorInterface
      */
     private function getProductLineItems(Cart $cart): array
     {
-        $lineItems = [];
-
-        foreach ($cart->getLineItems()->filterFlatByType(LineItem::PRODUCT_LINE_ITEM_TYPE) as $lineItem) {
-            if ($lineItem instanceof LineItem) {
-                $lineItems[] = $lineItem;
-            }
-        }
-
-        return $lineItems;
+        return $cart->getLineItems()->filterFlatByType(LineItem::PRODUCT_LINE_ITEM_TYPE);
     }
 
     /**
@@ -122,7 +114,7 @@ class DecimalQuantityCartCollector implements CartDataCollectorInterface
      */
     private function buildLineItemData(LineItem $lineItem, SalesChannelProductEntity $product): ?array
     {
-        $extension = $product->getExtension('warexoExtension');
+        $extension = $product->getExtensionOfType('warexoExtension', ProductExtensionEntity::class);
         $payloadMarksDecimal = $this->requestTransformer->isTruthy($lineItem->getPayloadValue('warexoIsDecimalQuantity'));
         $extensionMarksDecimal = $extension instanceof ProductExtensionEntity && $this->isDecimalExtension($extension);
         if (!$payloadMarksDecimal && !$extensionMarksDecimal) {

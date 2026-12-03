@@ -4,7 +4,6 @@ namespace Warexo\Subscriber;
 
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -42,9 +41,6 @@ class DecimalQuantityAddToCartFlashSubscriber implements EventSubscriberInterfac
         }
 
         $session = $request->getSession();
-        if (!$session instanceof SessionInterface) {
-            return;
-        }
 
         $flashBag = $session->getBag('flashes');
         if (!$flashBag instanceof FlashBagInterface) {

@@ -4,12 +4,19 @@ namespace Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValue;
 
 use Shopware\Core\Content\Media\MediaEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
+use Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValueTranslation\WarexoProductOptionValueTranslationCollection;
 use Warexo\Core\Content\ProductOption\WarexoProductOptionEntity;
 
 class WarexoProductOptionValueEntity extends Entity
 {
     use EntityIdTrait;
+    use EntityCustomFieldsTrait;
+
+    protected ?int $position = null;
+
+    protected ?WarexoProductOptionValueTranslationCollection $translations = null;
 
     protected string $productOptionId;
 
@@ -26,6 +33,26 @@ class WarexoProductOptionValueEntity extends Entity
     protected ?string $description;
 
     protected ?array $surcharge = null;
+
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+
+    public function setPosition(?int $position): void
+    {
+        $this->position = $position;
+    }
+
+    public function getTranslations(): ?WarexoProductOptionValueTranslationCollection
+    {
+        return $this->translations;
+    }
+
+    public function setTranslations(?WarexoProductOptionValueTranslationCollection $translations): void
+    {
+        $this->translations = $translations;
+    }
 
     public function getProductOptionId(): string
     {
@@ -72,10 +99,7 @@ class WarexoProductOptionValueEntity extends Entity
         return $this->surcharge;
     }
 
-    /**
-     * @param array|null $surcharge
-     */
-    public function setSurcharge(array $surcharge): void
+    public function setSurcharge(?array $surcharge): void
     {
         $this->surcharge = $surcharge;
     }

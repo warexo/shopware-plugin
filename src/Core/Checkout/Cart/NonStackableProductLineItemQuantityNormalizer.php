@@ -51,7 +51,7 @@ class NonStackableProductLineItemQuantityNormalizer implements CartDataCollector
 
         foreach ($lineItems as $lineItem) {
             $referencedId = $lineItem->getReferencedId();
-            $product = $referencedId !== null ? $products->get($referencedId) : null;
+            $product = $referencedId !== null ? $products->getEntities()->get($referencedId) : null;
             if (!$product instanceof SalesChannelProductEntity) {
                 continue;
             }

@@ -40,23 +40,30 @@ class StockStorage extends AbstractStockStorage
         }
 
         $productsIds = $stockRequest->productIds;
+        if ($productsIds === [] || $stockData->all() === []) {
+            return $stockData;
+        }
+
         $bytes = Uuid::fromHexToBytesList($productsIds);
 
         $stocks = $this->connection->fetchAllAssociativeIndexed(
             'SELECT LOWER(HEX(p.product_id)) as id, p.stock, p.min_purchase, p.max_purchase, p.purchase_steps FROM warexo_product_extension p  WHERE p.product_id IN (:ids) GROUP BY p.product_id',
-            ['ids' => $bytes, 'version' => Uuid::fromHexToBytes($context->getVersionId())],
+            ['ids' => $bytes],
             ['ids' => ArrayParameterType::BINARY]
         );
 
-        foreach ($stockData as $productId => $data) {
+        foreach ($stockData->all() as $data) {
+            $productId = $data->productId;
             if (!isset($stocks[$productId])) {
                 continue;
             }
 
-            $data->decimalStock = $stocks[$productId]['stock'];
-            $data->decimalMinPurchase = $stocks[$productId]['min_purchase'];
-            $data->decimalMaxPurchase = $stocks[$productId]['max_purchase'];
-            $data->decimalPurchaseSteps = $stocks[$productId]['purchase_steps'];
+            $data->addArrayExtension('warexoExtension', [
+                'decimalStock' => $stocks[$productId]['stock'],
+                'decimalMinPurchase' => $stocks[$productId]['min_purchase'],
+                'decimalMaxPurchase' => $stocks[$productId]['max_purchase'],
+                'decimalPurchaseSteps' => $stocks[$productId]['purchase_steps'],
+            ]);
         }
 
         return $stockData;

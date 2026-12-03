@@ -23,7 +23,7 @@ class DecimalProductStockErrorValidator implements CartValidatorInterface
     public function validate(Cart $cart, ErrorCollection $errors, SalesChannelContext $context): void
     {
         foreach ($cart->getLineItems()->filterFlatByType(LineItem::PRODUCT_LINE_ITEM_TYPE) as $lineItem) {
-            if (!$lineItem instanceof LineItem || !$this->requestTransformer->isTruthy($lineItem->getPayloadValue('warexoIsDecimalQuantity'))) {
+            if (!$this->requestTransformer->isTruthy($lineItem->getPayloadValue('warexoIsDecimalQuantity'))) {
                 continue;
             }
 

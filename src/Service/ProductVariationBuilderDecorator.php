@@ -3,7 +3,6 @@
 namespace Warexo\Service;
 
 use Shopware\Core\Content\Product\AbstractProductVariationBuilder;
-use Shopware\Core\Content\Property\Aggregate\PropertyGroupOption\PropertyGroupOptionEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
@@ -51,7 +50,7 @@ class ProductVariationBuilderDecorator extends AbstractProductVariationBuilder
         });
 
         // fallback - simply take all option names unordered
-        $names = array_map(static function (PropertyGroupOptionEntity $option) {
+        $names = array_map(static function (Entity $option) {
             if (!$option->get('group')) {
                 return [];
             }

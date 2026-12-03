@@ -2,43 +2,43 @@
 
 namespace Warexo\Service;
 
+use Shopware\Core\Content\Category\CategoryCollection;
 use Shopware\Core\Content\Category\Tree\Tree;
 use Shopware\Core\Content\Category\Tree\TreeItem;
 use Shopware\Core\Framework\Context;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Util\AfterSort;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class CategoryTreeLoader
 {
+    /**
+     * @var EntityRepository<CategoryCollection>
+     */
     private EntityRepository $categoryRepository;
-
-    private EventDispatcherInterface $eventDispatcher;
 
     private TreeItem $treeItem;
 
-    public function __construct(
-        EntityRepository $categoryRepository,
-        EventDispatcherInterface $eventDispatcher
-    ) {
+    /**
+     * @param EntityRepository<CategoryCollection> $categoryRepository
+     */
+    public function __construct(EntityRepository $categoryRepository)
+    {
         $this->categoryRepository = $categoryRepository;
-        $this->eventDispatcher = $eventDispatcher;
 
         $this->treeItem = new TreeItem(null, []);
     }
 
     public function load(Context $context): Tree
     {
-        $categories = $this->categoryRepository->search(new Criteria(), $context);
+        $categories = $this->categoryRepository->search(new Criteria(), $context)->getEntities();
 
         return $this->getTree('', $categories);
     }
 
     public function loadFlat(Context $context): array
     {
-        $categories = $this->categoryRepository->search(new Criteria(), $context);
+        $categories = $this->categoryRepository->search(new Criteria(), $context)->getEntities();
         $breadcrumbs = [];
         foreach ($categories as $category) {
             $breadcrumbs[$category->getId()] = implode(' > ', $category->getBreadcrumb());
@@ -48,7 +48,7 @@ class CategoryTreeLoader
         return $breadcrumbs;
     }
 
-    private function getTree(?string $rootId, EntityCollection $categories): Tree
+    private function getTree(?string $rootId, CategoryCollection $categories): Tree
     {
         $parents = [];
         $items = [];

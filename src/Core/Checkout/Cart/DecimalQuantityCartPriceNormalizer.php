@@ -24,7 +24,7 @@ class DecimalQuantityCartPriceNormalizer implements CartProcessorInterface
     public function process(CartDataCollection $data, Cart $original, Cart $toCalculate, SalesChannelContext $context, CartBehavior $behavior): void
     {
         foreach ($toCalculate->getLineItems()->filterFlatByType(LineItem::PRODUCT_LINE_ITEM_TYPE) as $lineItem) {
-            if (!$lineItem instanceof LineItem || !DecimalQuantityCartData::has($data, $lineItem)) {
+            if (!DecimalQuantityCartData::has($data, $lineItem)) {
                 continue;
             }
 

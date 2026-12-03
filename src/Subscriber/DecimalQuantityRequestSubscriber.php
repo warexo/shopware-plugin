@@ -5,6 +5,7 @@ namespace Warexo\Subscriber;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
 use Shopware\Core\Content\Product\ProductEntity;
+use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -60,7 +61,8 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
         }
 
         if ($route !== self::CHANGE_QUANTITY_ROUTE && $this->hasLineItemsPayload($request)) {
-            $this->transformLineItems($request, $salesChannelContext);
+            $requestContext = $request->attributes->get(PlatformRequest::ATTRIBUTE_CONTEXT_OBJECT);
+            $this->transformLineItems($request, $salesChannelContext ?? ($requestContext instanceof Context ? $requestContext : null));
 
             return;
         }
@@ -122,12 +124,9 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
         return is_float($count) || is_int($count) ? (float) $count : null;
     }
 
-    private function transformLineItems(Request $request, ?SalesChannelContext $context): void
+    private function transformLineItems(Request $request, SalesChannelContext|Context|null $context): void
     {
         $lineItems = $request->request->all('lineItems');
-        if (!is_array($lineItems)) {
-            return;
-        }
 
         $decimalPayloads = [];
         $decimalAddCount = 0.0;
@@ -148,7 +147,7 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
      *
      * @return array<mixed>
      */
-    private function transformRequestLineItems(array $lineItems, ?SalesChannelContext $context, array &$decimalPayloads, float &$decimalAddCount): array
+    private function transformRequestLineItems(array $lineItems, SalesChannelContext|Context|null $context, array &$decimalPayloads, float &$decimalAddCount): array
     {
         foreach ($lineItems as $key => $lineItem) {
             if (!is_array($lineItem)) {
@@ -225,7 +224,7 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
     /**
      * @return array<string, float|bool>|null
      */
-    private function resolveDecimalPayload(?string $lineItemId, ?string $productId, ?SalesChannelContext $context): ?array
+    private function resolveDecimalPayload(?string $lineItemId, ?string $productId, SalesChannelContext|Context|null $context): ?array
     {
         if ($lineItemId === null && $productId === null) {
             return null;
@@ -263,34 +262,33 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
             'warexoDecimalMaxPurchase' => $extension->getMaxPurchase() ?? $this->resolveCalculatedMaxPurchase($product),
             'warexoDecimalPurchaseSteps' => $extension->getPurchaseSteps(),
             '_warexoCoreMinPurchase' => $product->getMinPurchase(),
-            '_warexoCoreMaxPurchase' => $extension->getMaxPurchase() !== null ? $product->getMaxPurchase() : $product->getCalculatedMaxPurchase(),
+            '_warexoCoreMaxPurchase' => $extension->getMaxPurchase() !== null || !$product instanceof SalesChannelProductEntity ? $product->getMaxPurchase() : $product->getCalculatedMaxPurchase(),
         ]);
     }
 
-    private function loadProduct(string $productId, ?SalesChannelContext $context): ?ProductEntity
+    private function loadProduct(string $productId, SalesChannelContext|Context|null $context): ?ProductEntity
     {
         $criteria = new Criteria([$productId]);
         $criteria->addAssociation('warexoExtension');
 
         if ($context instanceof SalesChannelContext) {
-            $product = $this->salesChannelProductRepository->search($criteria, $context)->first();
+            $product = $this->salesChannelProductRepository->search($criteria, $context)->getEntities()->first();
 
             return $product instanceof ProductEntity ? $product : null;
         }
 
-        $product = $this->productRepository->search($criteria, Context::createDefaultContext())->first();
+        if (!$context instanceof Context) {
+            return null;
+        }
+
+        $product = $this->productRepository->search($criteria, $context)->getEntities()->first();
 
         return $product instanceof ProductEntity ? $product : null;
     }
 
     private function resolveCalculatedMaxPurchase(ProductEntity $product): ?float
     {
-        $calculatedMaxPurchase = $product->get('calculatedMaxPurchase');
-        if (!is_int($calculatedMaxPurchase) && !is_float($calculatedMaxPurchase)) {
-            return null;
-        }
-
-        return $calculatedMaxPurchase / 1000;
+        return $product instanceof SalesChannelProductEntity ? $product->getCalculatedMaxPurchase() / DecimalQuantityMapper::FACTOR : null;
     }
 
     /**
@@ -430,7 +428,7 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
         return max(1, (int) round($quantity));
     }
 
-    private function transformCoreProductQuantity(?string $productId, ?SalesChannelContext $context, mixed $rawQuantity): ?int
+    private function transformCoreProductQuantity(?string $productId, SalesChannelContext|Context|null $context, mixed $rawQuantity): ?int
     {
         if ($productId === null) {
             return null;
@@ -505,7 +503,7 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
     {
         $lineItems = $request->request->all('lineItems');
 
-        return is_array($lineItems) && $lineItems !== [];
+        return $lineItems !== [];
     }
 
     private function isEnabledForContext(?SalesChannelContext $context): bool

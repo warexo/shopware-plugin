@@ -4,7 +4,6 @@ namespace Warexo\Subscriber;
 
 use Shopware\Core\Content\Product\Aggregate\ProductMedia\ProductMediaCollection;
 use Shopware\Core\Content\Product\Aggregate\ProductMedia\ProductMediaEntity;
-use Shopware\Core\Content\Seo\AbstractSeoResolver;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
@@ -13,12 +12,15 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\OrFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
 use Shopware\Storefront\Page\Product\ProductPageLoadedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Warexo\Service\CanonicalUrlResolver;
 
 class ProductPageLoadedSubscriber implements EventSubscriberInterface
 {
+    /**
+     * @param EntityRepository<ProductMediaCollection> $productMediaRepository
+     */
     public function __construct(
-        private readonly AbstractSeoResolver $resolver,
-        private readonly EntityRepository $salesChannelDomainRepository,
+        private readonly CanonicalUrlResolver $resolver,
         private readonly EntityRepository $productMediaRepository
     ) {
     }
@@ -46,15 +48,12 @@ class ProductPageLoadedSubscriber implements EventSubscriberInterface
         if ($category) {
             $customFields = $category->getCustomFields();
             if ($this->isCanonicalProduct($customFields)) {
-                $salesChannelId = isset($customFields['custom_warexo_canonical_saleschannel']) && $customFields['custom_warexo_canonical_saleschannel'] ? $customFields['custom_warexo_canonical_saleschannel'] : $context->getSource()->getSalesChannelId();
+                $salesChannelId = isset($customFields['custom_warexo_canonical_saleschannel']) && $customFields['custom_warexo_canonical_saleschannel'] ? $customFields['custom_warexo_canonical_saleschannel'] : $event->getSalesChannelContext()->getSalesChannelId();
                 if ($salesChannelId) {
                     $productId = $product->getParentId() ?: $product->getId();
-                    $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/detail/' . $productId);
-                    if ($seoUrl && isset($seoUrl['canonicalPathInfo'])) {
-                        $domain = $this->findSalesChannelDomainUrl($salesChannelId, $context, $event->getRequest()->isSecure());
-                        if ($domain && $page->getMetaInformation()) {
-                            $page->getMetaInformation()->setCanonical($domain . $seoUrl['canonicalPathInfo']);
-                        }
+                    $canonicalUrl = $this->resolver->resolve($salesChannelId, '/detail/' . $productId, $context, $event->getRequest()->isSecure());
+                    if ($canonicalUrl !== null && $page->getMetaInformation()) {
+                        $page->getMetaInformation()->setCanonical($canonicalUrl);
                     }
                 }
             }
@@ -64,50 +63,30 @@ class ProductPageLoadedSubscriber implements EventSubscriberInterface
     private function addDownloadableMedia(ProductPageLoadedEvent $event)
     {
         $page = $event->getPage();
-        if ($page->getProduct()) {
-            $productId = $page->getProduct()->getId();
-            $parentId = $page->getProduct()->getParentId();
+        $productId = $page->getProduct()->getId();
+        $parentId = $page->getProduct()->getParentId();
 
-            $criteria = new Criteria();
-            $criteria->addAssociation('media');
-            $criteria->addFilter(new OrFilter(
-                [
-                    new EqualsFilter('productId', $productId),
-                    new EqualsFilter('productId', $parentId),
-                ]
-            ));
-            $criteria->addFilter(
-                new NotFilter(NotFilter::CONNECTION_AND, [
-                    new PrefixFilter('media.mimeType', 'image/'),
-                ])
-            );
-            /** @var ProductMediaCollection $medias */
-            $medias = $this->productMediaRepository->search($criteria, $event->getContext());
-
-            if (count($medias)) {
-                $medias->sort(function (ProductMediaEntity $a, ProductMediaEntity $b) {
-                    return $a->getPosition() <=> $b->getPosition();
-                });
-                $page->addExtension('downloadableMedia', $medias);
-            }
-        }
-    }
-
-    private function findSalesChannelDomainUrl(string $salesChannelId, $context, $secure): ?string
-    {
         $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('salesChannelId', $salesChannelId));
-        $criteria->addFilter(new EqualsFilter('languageId', $context->getLanguageId()));
-        $criteria->addFilter(new EqualsFilter('currencyId', $context->getCurrencyId()));
-        $criteria->addFilter(new PrefixFilter('url', $secure ? 'https://' : 'http://'));
+        $criteria->addAssociation('media');
+        $criteria->addFilter(new OrFilter(
+            [
+                new EqualsFilter('productId', $productId),
+                new EqualsFilter('productId', $parentId),
+            ]
+        ));
+        $criteria->addFilter(
+            new NotFilter(NotFilter::CONNECTION_AND, [
+                new PrefixFilter('media.mimeType', 'image/'),
+            ])
+        );
+        $medias = $this->productMediaRepository->search($criteria, $event->getContext())->getEntities();
 
-        $result = $this->salesChannelDomainRepository->search($criteria, $context);
-
-        if ($result->getTotal() === 0) {
-            return null;
+        if (count($medias)) {
+            $medias->sort(function (ProductMediaEntity $a, ProductMediaEntity $b) {
+                return $a->getPosition() <=> $b->getPosition();
+            });
+            $page->addExtension('downloadableMedia', $medias);
         }
-
-        return $result->first()->getUrl();
     }
 
     private function isCanonicalProduct(?array $customFields): bool

@@ -5,11 +5,14 @@ namespace Warexo\Core\Content\ProductOption;
 use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
+use Warexo\Core\Content\ProductOption\Aggregate\ProductOptionTranslation\WarexoProductOptionTranslationCollection;
 use Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValue\WarexoProductOptionValueCollection;
 
 class WarexoProductOptionEntity extends Entity
 {
     use EntityIdTrait;
+
+    protected ?WarexoProductOptionTranslationCollection $translations = null;
 
     protected ?string $displayType;
 
@@ -26,6 +29,16 @@ class WarexoProductOptionEntity extends Entity
     protected ?ProductCollection $products = null;
 
     protected ?array $productIds;
+
+    public function getTranslations(): ?WarexoProductOptionTranslationCollection
+    {
+        return $this->translations;
+    }
+
+    public function setTranslations(?WarexoProductOptionTranslationCollection $translations): void
+    {
+        $this->translations = $translations;
+    }
 
     public function getDisplayType(): ?string
     {

@@ -3,11 +3,6 @@
 namespace Warexo\Service;
 
 use Shopware\Core\Content\Category\SalesChannel\AbstractCategoryRoute;
-use Shopware\Core\Content\Seo\AbstractSeoResolver;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Page\Navigation\NavigationPage;
 use Shopware\Storefront\Page\Navigation\NavigationPageLoaderInterface;
@@ -22,20 +17,16 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
 
     private AbstractCategoryRoute $cmsPageRoute;
 
-    private AbstractSeoResolver $resolver;
-
-    private EntityRepository $salesChannelDomainRepository;
+    private CanonicalUrlResolver $resolver;
 
     public function __construct(
         NavigationPageLoaderInterface $navigationPageLoader,
         AbstractCategoryRoute $cmsPageRoute,
-        AbstractSeoResolver $resolver,
-        EntityRepository $salesChannelDomainRepository
+        CanonicalUrlResolver $resolver
     ) {
         $this->decoratedService = $navigationPageLoader;
         $this->cmsPageRoute = $cmsPageRoute;
         $this->resolver = $resolver;
-        $this->salesChannelDomainRepository = $salesChannelDomainRepository;
     }
 
     public function getDecorated(): NavigationPageLoaderInterface
@@ -46,7 +37,7 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
     public function load(Request $request, SalesChannelContext $context): NavigationPage
     {
         $page = $this->decoratedService->load($request, $context);
-        $navigationId = $request->get('navigationId', $context->getSalesChannel()->getNavigationCategoryId());
+        $navigationId = $request->attributes->get('navigationId') ?? $request->query->get('navigationId') ?? $request->request->get('navigationId') ?? $context->getSalesChannel()->getNavigationCategoryId();
 
         $category = $this->cmsPageRoute
             ->load($navigationId, $request, $context)
@@ -56,34 +47,14 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
             $customFields = $category->getCustomFields();
             if ($this->isCanonicalCategory($customFields)) {
                 $salesChannelId = isset($customFields['custom_warexo_canonical_saleschannel']) && $customFields['custom_warexo_canonical_saleschannel'] ? $customFields['custom_warexo_canonical_saleschannel'] : $context->getSalesChannel()->getId();
-                $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/navigation/' . $customFields['custom_warexo_canonical_category']);
-                if ($seoUrl && isset($seoUrl['canonicalPathInfo'])) {
-                    $domain = $this->findSalesChannelDomainUrl($salesChannelId, $context->getContext(), $request->isSecure());
-                    if ($domain) {
-                        $page->getMetaInformation()->setCanonical($domain . $seoUrl['canonicalPathInfo']);
-                    }
+                $canonicalUrl = $this->resolver->resolve($salesChannelId, '/navigation/' . $customFields['custom_warexo_canonical_category'], $context->getContext(), $request->isSecure());
+                if ($canonicalUrl !== null) {
+                    $page->getMetaInformation()->setCanonical($canonicalUrl);
                 }
             }
         }
 
         return $page;
-    }
-
-    private function findSalesChannelDomainUrl(string $salesChannelId, $context, $secure): ?string
-    {
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('salesChannelId', $salesChannelId));
-        $criteria->addFilter(new EqualsFilter('languageId', $context->getLanguageId()));
-        $criteria->addFilter(new EqualsFilter('currencyId', $context->getCurrencyId()));
-        $criteria->addFilter(new PrefixFilter('url', $secure ? 'https://' : 'http://'));
-
-        $result = $this->salesChannelDomainRepository->search($criteria, $context);
-
-        if ($result->getTotal() === 0) {
-            return null;
-        }
-
-        return $result->first()->getUrl();
     }
 
     private function isCanonicalCategory(?array $customFields): bool
