@@ -9,9 +9,7 @@ Component.register('sw-cms-el-config-product-options', {
 
     inject: ['repositoryFactory'],
 
-    mixins: [
-        Mixin.getByName('cms-element'),
-    ],
+    mixins: [Mixin.getByName('cms-element')],
 
     computed: {
         productRepository() {
@@ -59,7 +57,12 @@ Component.register('sw-cms-el-config-product-options', {
                 this.$set(this.element.data, 'productId', null);
                 this.$set(this.element.data, 'product', null);
             } else {
-                this.productRepository.get(productId, this.productSelectContext, this.selectedProductCriteria)
+                this.productRepository
+                    .get(
+                        productId,
+                        this.productSelectContext,
+                        this.selectedProductCriteria
+                    )
                     .then((product) => {
                         this.element.config.product.value = productId;
                         this.$set(this.element.data, 'productId', productId);

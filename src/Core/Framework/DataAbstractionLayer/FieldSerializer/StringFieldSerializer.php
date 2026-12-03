@@ -27,7 +27,6 @@ class StringFieldSerializer extends AbstractFieldSerializer
         KeyValuePair $data,
         WriteParameterBag $parameters
     ): \Generator {
-
         if (!$field->is(AllowHtml::class)) {
             $data->setValue(preg_replace('/<(\w)/m', '< $1', html_entity_decode((string) $data->getValue())));
         }

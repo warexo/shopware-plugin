@@ -16,7 +16,8 @@ Shopware.Service('cmsService').registerCmsElement({
     component: 'sw-cms-el-product-options',
     configComponent: 'sw-cms-el-config-product-options',
     previewComponent: 'sw-cms-el-preview-product-options',
-    disabledConfigInfoTextKey: 'sw-cms.elements.product-options.infoText.tooltipSettingDisabled',
+    disabledConfigInfoTextKey:
+        'sw-cms.elements.product-options.infoText.tooltipSettingDisabled',
     defaultConfig: {
         product: {
             source: 'static',
@@ -40,9 +41,7 @@ Shopware.Service('cmsService').registerCmsElement({
             deliveryTime: {
                 name: '1-3 days',
             },
-            price: [
-                { gross: 0.00 },
-            ],
+            price: [{ gross: 0.0 }],
         },
     },
     collect: Shopware.Service('cmsService').getCollectFunction(),

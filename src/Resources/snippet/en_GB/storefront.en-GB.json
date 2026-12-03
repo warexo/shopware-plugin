@@ -1,10 +1,10 @@
 {
-  "detail": {
-    "tabsDownloads": "Downloads",
-    "gpsrInfo": {
-      "manufacturer": "Manufacturer",
-      "importer": "Importer",
-      "responsiblePerson": "Responsible Person"
+    "detail": {
+        "tabsDownloads": "Downloads",
+        "gpsrInfo": {
+            "manufacturer": "Manufacturer",
+            "importer": "Importer",
+            "responsiblePerson": "Responsible Person"
+        }
     }
-  }
 }

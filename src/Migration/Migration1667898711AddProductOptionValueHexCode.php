@@ -17,10 +17,9 @@ class Migration1667898711AddProductOptionValueHexCode extends MigrationStep
         $sql = <<<SQL
         ALTER TABLE `warexo_product_option_value` ADD `color_hex_code` VARCHAR(20) NULL;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

@@ -17,19 +17,17 @@ class Migration1667812036AddProductOptionCustomFields extends MigrationStep
         $sql = <<<SQL
         ALTER TABLE `warexo_product_option_translation` ADD `custom_fields` JSON;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
 
         $sql = <<<SQL
         ALTER TABLE `warexo_product_option_value_translation` ADD `custom_fields` JSON;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

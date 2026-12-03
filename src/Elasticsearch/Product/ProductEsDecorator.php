@@ -5,7 +5,6 @@ namespace Warexo\Elasticsearch\Product;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use OpenSearchDSL\BuilderInterface;
-use OpenSearchDSL\Query\Compound\BoolQuery;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -18,8 +17,7 @@ class ProductEsDecorator extends AbstractElasticsearchDefinition
         private readonly AbstractElasticsearchDefinition $productDefinition,
         private readonly Connection $connection,
         private readonly AbstractProductSearchQueryBuilder $searchQueryBuilder
-    )
-    {
+    ) {
     }
 
     public function getEntityDefinition(): EntityDefinition
@@ -58,14 +56,12 @@ class ProductEsDecorator extends AbstractElasticsearchDefinition
         $associationOneToOne = $this->fetchOneToOnePosition($ids);
 
         foreach ($documents as &$document) {
-
             /**
              * Field with value from associated entity
              */
             if (isset($associationOneToOne[$document['id']])) {
                 $document['warexoExtension']['position'] = $associationOneToOne[$document['id']];
             }
-
         }
 
         return $documents;
@@ -93,5 +89,4 @@ class ProductEsDecorator extends AbstractElasticsearchDefinition
             ]
         );
     }
-
 }

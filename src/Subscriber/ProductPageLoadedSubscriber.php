@@ -4,11 +4,9 @@ namespace Warexo\Subscriber;
 
 use Shopware\Core\Content\Product\Aggregate\ProductMedia\ProductMediaCollection;
 use Shopware\Core\Content\Product\Aggregate\ProductMedia\ProductMediaEntity;
-use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Content\Seo\AbstractSeoResolver;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\ContainsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\NotFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\OrFilter;
@@ -18,20 +16,18 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class ProductPageLoadedSubscriber implements EventSubscriberInterface
 {
-
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            ProductPageLoadedEvent::class => 'onProductPageLoaded'
-        ];
-    }
-
     public function __construct(
         private readonly AbstractSeoResolver $resolver,
         private readonly EntityRepository $salesChannelDomainRepository,
         private readonly EntityRepository $productMediaRepository
-    )
+    ) {
+    }
+
+    public static function getSubscribedEvents(): array
     {
+        return [
+            ProductPageLoadedEvent::class => 'onProductPageLoaded',
+        ];
     }
 
     public function onProductPageLoaded(ProductPageLoadedEvent $event)
@@ -49,19 +45,18 @@ class ProductPageLoadedSubscriber implements EventSubscriberInterface
 
         if ($category) {
             $customFields = $category->getCustomFields();
-            if ( $this->isCanonicalProduct($customFields) ) {
+            if ($this->isCanonicalProduct($customFields)) {
                 $salesChannelId = isset($customFields['custom_warexo_canonical_saleschannel']) && $customFields['custom_warexo_canonical_saleschannel'] ? $customFields['custom_warexo_canonical_saleschannel'] : $context->getSource()->getSalesChannelId();
                 if ($salesChannelId) {
                     $productId = $product->getParentId() ?: $product->getId();
-                    $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/detail/'.$productId);
+                    $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/detail/' . $productId);
                     if ($seoUrl && isset($seoUrl['canonicalPathInfo'])) {
                         $domain = $this->findSalesChannelDomainUrl($salesChannelId, $context, $event->getRequest()->isSecure());
                         if ($domain && $page->getMetaInformation()) {
-                            $page->getMetaInformation()->setCanonical($domain.$seoUrl['canonicalPathInfo']);
+                            $page->getMetaInformation()->setCanonical($domain . $seoUrl['canonicalPathInfo']);
                         }
                     }
                 }
-
             }
         }
     }
@@ -83,7 +78,7 @@ class ProductPageLoadedSubscriber implements EventSubscriberInterface
             ));
             $criteria->addFilter(
                 new NotFilter(NotFilter::CONNECTION_AND, [
-                    new PrefixFilter('media.mimeType', 'image/')
+                    new PrefixFilter('media.mimeType', 'image/'),
                 ])
             );
             /** @var ProductMediaCollection $medias */
@@ -115,19 +110,15 @@ class ProductPageLoadedSubscriber implements EventSubscriberInterface
         return $result->first()->getUrl();
     }
 
-    /**
-     * @param array|null $customFields
-     * @return bool
-     */
     private function isCanonicalProduct(?array $customFields): bool
     {
         return
-            isset($customFields['custom_warexo_canonical_category']) &&
-            $customFields['custom_warexo_canonical_category'] &&
-            (
-                !isset($customFields['custom_warexo_canonical_mode']) ||
-                $customFields['custom_warexo_canonical_mode'] === 'product' ||
-                $customFields['custom_warexo_canonical_mode'] === ''
+            isset($customFields['custom_warexo_canonical_category'])
+            && $customFields['custom_warexo_canonical_category']
+            && (
+                !isset($customFields['custom_warexo_canonical_mode'])
+                || $customFields['custom_warexo_canonical_mode'] === 'product'
+                || $customFields['custom_warexo_canonical_mode'] === ''
             );
     }
 }

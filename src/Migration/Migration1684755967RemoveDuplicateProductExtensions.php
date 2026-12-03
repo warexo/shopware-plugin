@@ -1,6 +1,7 @@
 <?php
 
 namespace Warexo\Migration;
+
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Framework\Migration\MigrationStep;
 
@@ -14,10 +15,10 @@ class Migration1684755967RemoveDuplicateProductExtensions extends MigrationStep
     public function update(Connection $connection): void
     {
         $statements = [
-            'TRUNCATE TABLE `warexo_product_extension`'
+            'TRUNCATE TABLE `warexo_product_extension`',
         ];
 
-        foreach($statements as $statement) {
+        foreach ($statements as $statement) {
             try {
                 $connection->executeStatement($statement);
             } catch (\Exception $e) {

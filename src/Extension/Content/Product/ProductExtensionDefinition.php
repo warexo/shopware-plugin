@@ -4,14 +4,14 @@ namespace Warexo\Extension\Content\Product;
 
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\ApiAware;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\FkField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\ApiAware;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\FloatField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IntField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
 class ProductExtensionDefinition extends EntityDefinition
@@ -39,7 +39,7 @@ class ProductExtensionDefinition extends EntityDefinition
             (new FloatField('max_purchase', 'maxPurchase'))->addFlags(new ApiAware()),
             (new FloatField('purchase_steps', 'purchaseSteps'))->addFlags(new ApiAware()),
 
-            new OneToOneAssociationField('product', 'product_id', 'id', ProductDefinition::class, false)
+            new OneToOneAssociationField('product', 'product_id', 'id', ProductDefinition::class, false),
         ]);
     }
 }

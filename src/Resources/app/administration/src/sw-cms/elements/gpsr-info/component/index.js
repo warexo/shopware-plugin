@@ -10,9 +10,7 @@ Component.register('sw-cms-el-gpsr-info', {
         this.createdComponent();
     },
 
-    mixins: [
-        Mixin.getByName('cms-element')
-    ],
+    mixins: [Mixin.getByName('cms-element')],
 
     methods: {
         createdComponent() {

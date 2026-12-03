@@ -17,12 +17,10 @@ class Migration1668077337UpdateProductInheritance extends MigrationStep
 
     public function update(Connection $connection): void
     {
-        try{
+        try {
             $this->updateInheritance($connection, 'product', 'warexoProductOptions');
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
-
     }
 
     public function updateDestructive(Connection $connection): void

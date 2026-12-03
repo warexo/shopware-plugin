@@ -17,18 +17,16 @@ class Migration1668073447AddProductOptionVersionId extends MigrationStep
         $sql = <<<SQL
         ALTER TABLE `warexo_product_to_product_option` ADD `product_version_id` BINARY(16) NOT NULL;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<SQL
         ALTER TABLE `warexo_product_to_product_option` DROP PRIMARY KEY, ADD PRIMARY KEY (`product_id`, `product_version_id`, `warexo_product_option_id`);
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

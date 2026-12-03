@@ -8,7 +8,6 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\ApiAware;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
-
 use Warexo\Core\Content\ProductOption\WarexoProductOptionDefinition;
 
 class WarexoProductOptionTranslationDefinition extends EntityTranslationDefinition
@@ -39,11 +38,8 @@ class WarexoProductOptionTranslationDefinition extends EntityTranslationDefiniti
     {
         return new FieldCollection([
             (new StringField('name', 'name'))->addFlags(new Required()),
-            (new StringField('description', 'description')),
+            new StringField('description', 'description'),
             (new CustomFields())->addFlags(new ApiAware()),
         ]);
     }
-}
-{
-
 }

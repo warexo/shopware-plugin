@@ -4,19 +4,19 @@ namespace Warexo\Service;
 
 use Shopware\Core\Content\Category\Tree\Tree;
 use Shopware\Core\Content\Category\Tree\TreeItem;
-use Shopware\Core\Content\Category\Event\NavigationLoadedEvent;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Shopware\Core\Framework\DataAbstractionLayer\Util\AfterSort;
-use Shopware\Core\Framework\Context;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class CategoryTreeLoader
 {
-
     private EntityRepository $categoryRepository;
+
     private EventDispatcherInterface $eventDispatcher;
+
     private TreeItem $treeItem;
 
     public function __construct(
@@ -32,6 +32,7 @@ class CategoryTreeLoader
     public function load(Context $context): Tree
     {
         $categories = $this->categoryRepository->search(new Criteria(), $context);
+
         return $this->getTree('', $categories);
     }
 
@@ -39,10 +40,11 @@ class CategoryTreeLoader
     {
         $categories = $this->categoryRepository->search(new Criteria(), $context);
         $breadcrumbs = [];
-        foreach($categories as $category) {
+        foreach ($categories as $category) {
             $breadcrumbs[$category->getId()] = implode(' > ', $category->getBreadcrumb());
         }
         asort($breadcrumbs);
+
         return $breadcrumbs;
     }
 

@@ -29,7 +29,7 @@ class WarexoProductProductOptionDefinition extends MappingEntityDefinition
             (new ReferenceVersionField(ProductDefinition::class))->addFlags(new PrimaryKey(), new Required()),
 
             new ManyToOneAssociationField('products', 'product_id', ProductDefinition::class, 'id'),
-            new ManyToOneAssociationField('productOptions', 'warexo_product_option_id', WarexoProductOptionDefinition::class, 'id')
+            new ManyToOneAssociationField('productOptions', 'warexo_product_option_id', WarexoProductOptionDefinition::class, 'id'),
         ]);
     }
 }

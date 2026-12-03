@@ -15,14 +15,13 @@ class OrderLoadedSubscriber implements EventSubscriberInterface
     public function __construct(
         private readonly KernelPluginLoader $pluginLoader,
         private readonly Connection $connection
-    ){
-
+    ) {
     }
 
     public static function getSubscribedEvents(): array
     {
         return [
-            OrderEvents::ORDER_LOADED_EVENT => 'onOrderLoaded'
+            OrderEvents::ORDER_LOADED_EVENT => 'onOrderLoaded',
         ];
     }
 
@@ -48,9 +47,9 @@ class OrderLoadedSubscriber implements EventSubscriberInterface
                 if ($magnaData[$order->get('id')]['platform'] === 'amazon') {
                     $customFields['amazonorderid'] = $magnaData[$order->get('id')]['order_id'];
                     $customFields['amazonshipservicelevel'] = $magnaDetails['ShipServiceLevel'];
-                }else if($magnaData[$order->get('id')]['platform'] === 'ebay') {
+                } elseif ($magnaData[$order->get('id')]['platform'] === 'ebay') {
                     $customFields['ebayorderid'] = $magnaData[$order->get('id')]['order_id'];
-                }else if($magnaData[$order->get('id')]['platform'] === 'hood') {
+                } elseif ($magnaData[$order->get('id')]['platform'] === 'hood') {
                     $customFields['hoodorderid'] = $magnaData[$order->get('id')]['order_id'];
                 }
                 $order->setCustomFields($customFields);

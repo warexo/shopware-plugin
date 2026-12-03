@@ -8,9 +8,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\FkField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IntField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
 class CategoryExtensionDefinition extends EntityDefinition
@@ -32,9 +31,9 @@ class CategoryExtensionDefinition extends EntityDefinition
         return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new Required(), new PrimaryKey()),
             new FkField('category_id', 'categoryId', CategoryDefinition::class),
-            (new IntField('position', 'position')),
+            new IntField('position', 'position'),
 
-            new OneToOneAssociationField('category', 'category_id', 'id', CategoryDefinition::class, false)
+            new OneToOneAssociationField('category', 'category_id', 'id', CategoryDefinition::class, false),
         ]);
     }
 }

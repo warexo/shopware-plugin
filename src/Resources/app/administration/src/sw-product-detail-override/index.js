@@ -7,6 +7,6 @@ Shopware.Component.override('sw-product-detail', {
             criteria.addAssociation('warexoExtension');
 
             return criteria;
-        }
-    }
-})
+        },
+    },
+});

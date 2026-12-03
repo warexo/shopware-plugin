@@ -36,5 +36,4 @@ class ProductOptionsStruct extends Struct
     {
         $this->productOptions = $productOptions;
     }
-
 }

@@ -6,7 +6,7 @@ function loadOverride() {
     });
 
     const registration = override.mock.calls.find(
-        ([name]) => name === 'sw-promotion-v2-individual-codes-behavior',
+        ([name]) => name === 'sw-promotion-v2-individual-codes-behavior'
     );
     override.mockRestore();
 
@@ -59,7 +59,9 @@ describe('module/sw-promotion-v2-individual-codes-behavior-override', () => {
         [-1, false],
         ['invalid', false],
     ])('validates rest value %p', (restValue, expected) => {
-        expect(component.methods.warexoHasRestValue({ payload: { restValue } })).toBe(expected);
+        expect(
+            component.methods.warexoHasRestValue({ payload: { restValue } })
+        ).toBe(expected);
     });
 
     it('updates the rest value without discarding other payload data', () => {

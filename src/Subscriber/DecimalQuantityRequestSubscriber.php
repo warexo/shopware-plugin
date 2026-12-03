@@ -105,6 +105,23 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
         $request->request->set('quantity', $quantity);
     }
 
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getDecimalPayloads(Request $request): array
+    {
+        $payloads = $request->attributes->get(self::DECIMAL_PAYLOADS_ATTRIBUTE);
+
+        return is_array($payloads) ? $payloads : [];
+    }
+
+    public static function getDecimalAddCount(Request $request): ?float
+    {
+        $count = $request->attributes->get(self::DECIMAL_ADD_COUNT_ATTRIBUTE);
+
+        return is_float($count) || is_int($count) ? (float) $count : null;
+    }
+
     private function transformLineItems(Request $request, ?SalesChannelContext $context): void
     {
         $lineItems = $request->request->all('lineItems');
@@ -203,23 +220,6 @@ class DecimalQuantityRequestSubscriber implements EventSubscriberInterface
         }
 
         return $lineItems;
-    }
-
-    /**
-     * @return array<string, array<string, mixed>>
-     */
-    public static function getDecimalPayloads(Request $request): array
-    {
-        $payloads = $request->attributes->get(self::DECIMAL_PAYLOADS_ATTRIBUTE);
-
-        return is_array($payloads) ? $payloads : [];
-    }
-
-    public static function getDecimalAddCount(Request $request): ?float
-    {
-        $count = $request->attributes->get(self::DECIMAL_ADD_COUNT_ATTRIBUTE);
-
-        return is_float($count) || is_int($count) ? (float) $count : null;
     }
 
     /**

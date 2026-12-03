@@ -10,7 +10,8 @@ Shopware.Service('cmsService').registerCmsElement({
     label: 'sw-cms.elements.gpsr-info.label',
     component: 'sw-cms-el-gpsr-info',
     previewComponent: 'sw-cms-el-preview-gpsr-info',
-    disabledConfigInfoTextKey: 'sw-cms.elements.gpsr-info.infoText.tooltipSettingDisabled',
+    disabledConfigInfoTextKey:
+        'sw-cms.elements.gpsr-info.infoText.tooltipSettingDisabled',
     defaultConfig: {
         alignment: {
             source: 'static',

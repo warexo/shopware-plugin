@@ -5,12 +5,11 @@ namespace Warexo\Core\Content\Sitemap\Provider;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Content\Product\Aggregate\ProductVisibility\ProductVisibilityDefinition;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Routing\RouterInterface;
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Content\Sitemap\Provider\AbstractUrlProvider;
 use Shopware\Core\Content\Sitemap\Service\ConfigHandler;
+use Shopware\Core\Content\Sitemap\Struct\Url;
 use Shopware\Core\Content\Sitemap\Struct\UrlResult;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\Common\IteratorFactory;
@@ -18,7 +17,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\Doctrine\FetchModeHelper;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
-use Shopware\Core\Content\Sitemap\Struct\Url;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\RouterInterface;
 
 /**
  * Modified to fetch warexo custom canonical urls and only for parent products no matter if variants exist,
@@ -153,7 +153,7 @@ class ProductUrlProvider extends AbstractUrlProvider
 
         $filtered = $this->filterForeignCanonicalProducts($products, $context);
 
-        return [ $filtered, $products ];
+        return [$filtered, $products];
     }
 
     private function getExcludedProductIds(SalesChannelContext $salesChannelContext): array
@@ -201,13 +201,12 @@ class ProductUrlProvider extends AbstractUrlProvider
         $query->setParameter('sales_channel', Uuid::fromHexToBytes($salesChannelId));
         $query->setParameter('raw_sales_channel', $salesChannelId);
 
-        //@TODO: exclude all products that have any mapped main_category but none in this sales_channel
+        // @TODO: exclude all products that have any mapped main_category but none in this sales_channel
 
         $toExclude = Uuid::fromBytesToHexList($query->executeQuery()->fetchFirstColumn());
 
         return array_filter($products, static function (array $product) use ($toExclude) {
             return !in_array($product['id'], $toExclude);
         });
-
     }
 }

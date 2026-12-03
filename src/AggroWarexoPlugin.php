@@ -21,7 +21,6 @@ class AggroWarexoPlugin extends Plugin
 
     public function install(Plugin\Context\InstallContext $installContext): void
     {
-
         if (!$this->getCustomFieldSet($installContext->getContext(), 'warexo_category_custom_fields')) {
             $customFieldSetRepository = $this->container->get('custom_field_set.repository');
             $customFieldSetRepository->create([
@@ -30,8 +29,8 @@ class AggroWarexoPlugin extends Plugin
                     'config' => [
                         'label' => [
                             'de-DE' => 'Warexo Kategorie Felder',
-                            'en-GB' => 'Warexo Category Fields'
-                        ]
+                            'en-GB' => 'Warexo Category Fields',
+                        ],
                     ],
                     'customFields' => [
                         [
@@ -40,20 +39,20 @@ class AggroWarexoPlugin extends Plugin
                             'config' => [
                                 'label' => [
                                     'de-DE' => 'Icon',
-                                    'en-GB' => 'Icon'
+                                    'en-GB' => 'Icon',
                                 ],
                                 'componentName' => 'sw-media-field',
                                 'customFieldPosition' => 1,
-                                'customFieldType' => 'media'
-                            ]
-                        ]
+                                'customFieldType' => 'media',
+                            ],
+                        ],
                     ],
                     'relations' => [
                         [
-                            'entityName' => 'category'
-                        ]
-                    ]
-                ]
+                            'entityName' => 'category',
+                        ],
+                    ],
+                ],
             ], $installContext->getContext());
         }
     }
@@ -69,9 +68,10 @@ class AggroWarexoPlugin extends Plugin
         }
     }
 
-    private function getCustomFieldSet (Context $context, string $name): ?CustomFieldSetEntity
+    private function getCustomFieldSet(Context $context, string $name): ?CustomFieldSetEntity
     {
         $customFieldSetRepository = $this->container->get('custom_field_set.repository');
+
         return $customFieldSetRepository->search(
             (new Criteria())->addFilter(new EqualsFilter('name', $name)),
             $context

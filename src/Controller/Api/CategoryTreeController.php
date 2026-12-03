@@ -2,18 +2,16 @@
 
 namespace Warexo\Controller\Api;
 
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\JsonResponse;
-
 use Shopware\Core\Framework\Context;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Warexo\Service\CategoryTreeLoader;
 
 #[Route(defaults: ['_routeScope' => ['api']])]
 class CategoryTreeController extends AbstractController
 {
-
     private CategoryTreeLoader $categoryTreeLoader;
 
     public function __construct(CategoryTreeLoader $categoryTreeLoader)
@@ -27,12 +25,12 @@ class CategoryTreeController extends AbstractController
         return new JsonResponse($this->categoryTreeLoader->loadFlat($context));
     }
 
-    //@TODO: add tree capabilities to warexo to display this
+    // @TODO: add tree capabilities to warexo to display this
     /**
-    #[Route(path: '/api/_action/warexo-category-tree', name: 'api.action.warexo.category-tree', methods: ['GET'])]
-    public function getCategoryTreeAction(Request $request, Context $context): JsonResponse
-    {
-        return new JsonResponse($this->categoryTreeLoader->load($context));
-    }
-    */
+     * #[Route(path: '/api/_action/warexo-category-tree', name: 'api.action.warexo.category-tree', methods: ['GET'])]
+     * public function getCategoryTreeAction(Request $request, Context $context): JsonResponse
+     * {
+     * return new JsonResponse($this->categoryTreeLoader->load($context));
+     * }
+     */
 }

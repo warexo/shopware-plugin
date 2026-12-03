@@ -1,58 +1,58 @@
 {
-  "sw-cms": {
-    "blocks": {
-      "commerce": {
-        "product-options": {
-          "label": "Warexo Produkt Optionen"
+    "sw-cms": {
+        "blocks": {
+            "commerce": {
+                "product-options": {
+                    "label": "Warexo Produkt Optionen"
+                },
+                "gpsr-info": {
+                    "label": "GPSR Informationen"
+                }
+            }
         },
-        "gpsr-info": {
-          "label": "GPSR Informationen"
+        "elements": {
+            "product-options": {
+                "label": "Warexo Produkt Optionen"
+            },
+            "gpsr-info": {
+                "label": "GPSR Informationen"
+            }
         }
-      }
     },
-    "elements": {
-      "product-options": {
-        "label": "Warexo Produkt Optionen"
-      },
-      "gpsr-info": {
-        "label": "GPSR Informationen"
-      }
-    }
-  },
-  "sw-property": {
-    "detail": {
-      "label": {
-        "customWarexoPropertyTypeAttribute": "Es handelt sich hierbei um ein aus Warexo importiertes Attribut",
-        "customWarexoPropertyTypeVariantName": "Es handelt sich hierbei um einen aus Warexo importierten Namen der Auswahl einer Variante"
-      }
-    }
-  },
-  "warexo": {
-    "promotion": {
-      "individualCodes": {
-        "restValue": "Restwert",
-        "editRestValue": "Restwert bearbeiten",
-        "saveError": "Der Restwert konnte nicht gespeichert werden."
-      }
-    }
-  },
-  "sw-product": {
-    "warexoDecimalQuantity": {
-      "stockLabel": "Warexo Lagerbestand",
-      "stockPlaceholder": "z. B. 12,500",
-      "stockHelpText": "Fachlicher Lagerbestand mit 3 Nachkommastellen. Wird nur bei aktivierter Dezimalmengen-Konfiguration verwendet.",
-      "minPurchaseLabel": "Warexo Mindestabnahme",
-      "minPurchasePlaceholder": "z. B. 0,125",
-      "minPurchaseHelpText": "Fachliche Mindestabnahme mit 3 Nachkommastellen.",
-      "maxPurchaseLabel": "Warexo Maximalabnahme",
-      "maxPurchasePlaceholder": "z. B. 3,000",
-      "maxPurchaseHelpText": "Optionale fachliche Maximalabnahme mit 3 Nachkommastellen.",
-      "purchaseStepsLabel": "Warexo Bestellschritte",
-      "purchaseStepsPlaceholder": "z. B. 0,125",
-      "purchaseStepsHelpText": "Fachliche Schrittweite mit 3 Nachkommastellen."
+    "sw-property": {
+        "detail": {
+            "label": {
+                "customWarexoPropertyTypeAttribute": "Es handelt sich hierbei um ein aus Warexo importiertes Attribut",
+                "customWarexoPropertyTypeVariantName": "Es handelt sich hierbei um einen aus Warexo importierten Namen der Auswahl einer Variante"
+            }
+        }
     },
-    "warexoProductOptions": {
-      "labelWarexoProductOptions": "Auswahllisten"
+    "warexo": {
+        "promotion": {
+            "individualCodes": {
+                "restValue": "Restwert",
+                "editRestValue": "Restwert bearbeiten",
+                "saveError": "Der Restwert konnte nicht gespeichert werden."
+            }
+        }
+    },
+    "sw-product": {
+        "warexoDecimalQuantity": {
+            "stockLabel": "Warexo Lagerbestand",
+            "stockPlaceholder": "z. B. 12,500",
+            "stockHelpText": "Fachlicher Lagerbestand mit 3 Nachkommastellen. Wird nur bei aktivierter Dezimalmengen-Konfiguration verwendet.",
+            "minPurchaseLabel": "Warexo Mindestabnahme",
+            "minPurchasePlaceholder": "z. B. 0,125",
+            "minPurchaseHelpText": "Fachliche Mindestabnahme mit 3 Nachkommastellen.",
+            "maxPurchaseLabel": "Warexo Maximalabnahme",
+            "maxPurchasePlaceholder": "z. B. 3,000",
+            "maxPurchaseHelpText": "Optionale fachliche Maximalabnahme mit 3 Nachkommastellen.",
+            "purchaseStepsLabel": "Warexo Bestellschritte",
+            "purchaseStepsPlaceholder": "z. B. 0,125",
+            "purchaseStepsHelpText": "Fachliche Schrittweite mit 3 Nachkommastellen."
+        },
+        "warexoProductOptions": {
+            "labelWarexoProductOptions": "Auswahllisten"
+        }
     }
-  }
 }

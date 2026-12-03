@@ -26,10 +26,9 @@ class Migration1666959584CreateProductOptionValueTable extends MigrationStep
             PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<'SQL'
         ALTER TABLE `warexo_product_option_value`
@@ -39,10 +38,9 @@ class Migration1666959584CreateProductOptionValueTable extends MigrationStep
                     ON DELETE CASCADE
                     ON UPDATE CASCADE;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

@@ -11,8 +11,8 @@ class CategoryExtensionEntity extends Entity
     use EntityIdTrait;
 
     /**
-    * @var string
-    */
+     * @var string
+     */
     protected $categoryId;
 
     /**
@@ -21,8 +21,8 @@ class CategoryExtensionEntity extends Entity
     protected $category;
 
     /**
-    * @var int
-    */
+     * @var int
+     */
     protected $position;
 
     public function getCategoryId(): string

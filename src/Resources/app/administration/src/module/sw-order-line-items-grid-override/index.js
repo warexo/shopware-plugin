@@ -13,7 +13,9 @@ Shopware.Component.override('sw-order-line-items-grid', {
                 return `${item.quantity}`;
             }
 
-            const decimalQuantity = Number(item?.payload?.warexoDecimalQuantity);
+            const decimalQuantity = Number(
+                item?.payload?.warexoDecimalQuantity
+            );
             if (Number.isFinite(decimalQuantity)) {
                 return new Intl.NumberFormat(this.$i18n.locale, {
                     minimumFractionDigits: 0,

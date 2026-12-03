@@ -9,8 +9,6 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
  * Class ProductVariationBuilderDecorator
- * @package Warexo\Service
- * Will add groupId and optionId to variation property of Product
  */
 class ProductVariationBuilderDecorator extends AbstractProductVariationBuilder
 {

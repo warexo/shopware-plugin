@@ -12,12 +12,19 @@ class WarexoProductOptionEntity extends Entity
     use EntityIdTrait;
 
     protected ?string $displayType;
+
     protected ?int $position;
+
     protected ?string $ident;
+
     protected ?string $name = null;
+
     protected ?string $description = null;
+
     protected ?WarexoProductOptionValueCollection $productOptionValues = null;
+
     protected ?ProductCollection $products = null;
+
     protected ?array $productIds;
 
     public function getDisplayType(): ?string
@@ -70,49 +77,31 @@ class WarexoProductOptionEntity extends Entity
         $this->description = $description;
     }
 
-    /**
-     * @return WarexoProductOptionValueCollection|null
-     */
     public function getProductOptionValues(): ?WarexoProductOptionValueCollection
     {
         return $this->productOptionValues;
     }
 
-    /**
-     * @param WarexoProductOptionValueCollection $productOptionValues
-     */
     public function setProductOptionValues(WarexoProductOptionValueCollection $productOptionValues): void
     {
         $this->productOptionValues = $productOptionValues;
     }
 
-    /**
-     * @return ProductCollection|null
-     */
     public function getProducts(): ?ProductCollection
     {
         return $this->products;
     }
 
-    /**
-     * @param ProductCollection $products
-     */
     public function setProducts(ProductCollection $products): void
     {
         $this->products = $products;
     }
 
-    /**
-     * @return array|null
-     */
     public function getProductIds(): ?array
     {
         return $this->productIds;
     }
 
-    /**
-     * @param array|null $productIds
-     */
     public function setProductIds(?array $productIds): void
     {
         $this->productIds = $productIds;

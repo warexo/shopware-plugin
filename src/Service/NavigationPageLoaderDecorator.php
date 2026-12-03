@@ -2,27 +2,28 @@
 
 namespace Warexo\Service;
 
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
-use Shopware\Storefront\Page\Navigation\NavigationPageLoaderInterface;
-use Shopware\Storefront\Page\Navigation\NavigationPage;
-use Symfony\Component\HttpFoundation\Request;
-use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Core\Content\Category\SalesChannel\AbstractCategoryRoute;
 use Shopware\Core\Content\Seo\AbstractSeoResolver;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
+use Shopware\Storefront\Page\Navigation\NavigationPage;
+use Shopware\Storefront\Page\Navigation\NavigationPageLoaderInterface;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Class NavigationPageLoaderDecorator
- * @package Warexo\Service
- * Load main canonical url for navigation pages if given
  */
 class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
 {
     private NavigationPageLoaderInterface $decoratedService;
+
     private AbstractCategoryRoute $cmsPageRoute;
+
     private AbstractSeoResolver $resolver;
+
     private EntityRepository $salesChannelDomainRepository;
 
     public function __construct(
@@ -30,8 +31,7 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
         AbstractCategoryRoute $cmsPageRoute,
         AbstractSeoResolver $resolver,
         EntityRepository $salesChannelDomainRepository
-    )
-    {
+    ) {
         $this->decoratedService = $navigationPageLoader;
         $this->cmsPageRoute = $cmsPageRoute;
         $this->resolver = $resolver;
@@ -45,7 +45,6 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
 
     public function load(Request $request, SalesChannelContext $context): NavigationPage
     {
-
         $page = $this->decoratedService->load($request, $context);
         $navigationId = $request->get('navigationId', $context->getSalesChannel()->getNavigationCategoryId());
 
@@ -55,13 +54,13 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
 
         if ($page->getMetaInformation()) {
             $customFields = $category->getCustomFields();
-            if ( $this->isCanonicalCategory($customFields) ) {
+            if ($this->isCanonicalCategory($customFields)) {
                 $salesChannelId = isset($customFields['custom_warexo_canonical_saleschannel']) && $customFields['custom_warexo_canonical_saleschannel'] ? $customFields['custom_warexo_canonical_saleschannel'] : $context->getSalesChannel()->getId();
-                $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/navigation/'.$customFields['custom_warexo_canonical_category']);
+                $seoUrl = $this->resolver->resolve($context->getLanguageId(), $salesChannelId, '/navigation/' . $customFields['custom_warexo_canonical_category']);
                 if ($seoUrl && isset($seoUrl['canonicalPathInfo'])) {
                     $domain = $this->findSalesChannelDomainUrl($salesChannelId, $context->getContext(), $request->isSecure());
                     if ($domain) {
-                        $page->getMetaInformation()->setCanonical($domain.$seoUrl['canonicalPathInfo']);
+                        $page->getMetaInformation()->setCanonical($domain . $seoUrl['canonicalPathInfo']);
                     }
                 }
             }
@@ -87,19 +86,15 @@ class NavigationPageLoaderDecorator implements NavigationPageLoaderInterface
         return $result->first()->getUrl();
     }
 
-    /**
-     * @param array|null $customFields
-     * @return bool
-     */
     private function isCanonicalCategory(?array $customFields): bool
     {
         return
-            isset($customFields['custom_warexo_canonical_category']) &&
-            $customFields['custom_warexo_canonical_category'] &&
-            (
-                !isset($customFields['custom_warexo_canonical_mode']) ||
-                $customFields['custom_warexo_canonical_mode'] === 'category' ||
-                $customFields['custom_warexo_canonical_mode'] === ''
+            isset($customFields['custom_warexo_canonical_category'])
+            && $customFields['custom_warexo_canonical_category']
+            && (
+                !isset($customFields['custom_warexo_canonical_mode'])
+                || $customFields['custom_warexo_canonical_mode'] === 'category'
+                || $customFields['custom_warexo_canonical_mode'] === ''
             );
     }
 }

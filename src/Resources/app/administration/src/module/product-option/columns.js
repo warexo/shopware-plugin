@@ -12,12 +12,12 @@ export default [
         property: 'ident',
         allowResize: true,
         label: 'warexo.product-option.list.columnIdent',
-        inlineEdit: 'string'
+        inlineEdit: 'string',
     },
     {
         property: 'position',
         allowResize: true,
         label: 'warexo.product-option.list.columnPosition',
-        inlineEdit: 'int'
-    }
-]
+        inlineEdit: 'int',
+    },
+];

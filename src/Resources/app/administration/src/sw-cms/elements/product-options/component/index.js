@@ -6,10 +6,7 @@ const { Component, Mixin } = Shopware;
 Component.register('sw-cms-el-product-options', {
     template,
 
-    mixins: [
-        Mixin.getByName('cms-element'),
-        Mixin.getByName('placeholder'),
-    ],
+    mixins: [Mixin.getByName('cms-element'), Mixin.getByName('placeholder')],
 
     computed: {
         product() {
@@ -25,9 +22,7 @@ Component.register('sw-cms-el-product-options', {
                     deliveryTime: {
                         name: '1-3 days',
                     },
-                    price: [
-                        { gross: 0.00 },
-                    ],
+                    price: [{ gross: 0.0 }],
                 };
             }
 

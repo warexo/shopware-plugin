@@ -16,7 +16,7 @@ class NavigationLoadedSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            NavigationLoadedEvent::class => 'onNavigationLoaded'
+            NavigationLoadedEvent::class => 'onNavigationLoaded',
         ];
     }
 
@@ -28,7 +28,7 @@ class NavigationLoadedSubscriber implements EventSubscriberInterface
         if (!empty($mediaIds)) {
             $criteria = new Criteria($mediaIds);
             $medias = $this->mediaRepository->search($criteria, $event->getContext())->getEntities();
-            foreach($mediaCategories as $mediaId => $category) {
+            foreach ($mediaCategories as $mediaId => $category) {
                 $media = $medias->get($mediaId);
                 if ($media) {
                     $category->addExtension('warexoIcon', $media);
@@ -49,6 +49,7 @@ class NavigationLoadedSubscriber implements EventSubscriberInterface
                 $mediaCategories = $this->findMediaCategories($category->getChildren(), $mediaCategories);
             }
         }
+
         return $mediaCategories;
     }
 }

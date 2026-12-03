@@ -3,12 +3,10 @@
 namespace Warexo\Core\Content\Cms\DataResolver\Element;
 
 use Shopware\Core\Content\Cms\Aggregate\CmsSlot\CmsSlotEntity;
-use Shopware\Core\Content\Cms\DataResolver\CriteriaCollection;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\EntityResolverContext;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
 use Shopware\Core\Content\Product\Cms\AbstractProductDetailCmsElementResolver;
-use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductDefinition;
 use Warexo\Core\Content\Cms\SalesChannel\Struct\ProductOptionsStruct;
 
 class ProductOptionsCmsElementResolver extends AbstractProductDetailCmsElementResolver
@@ -17,7 +15,6 @@ class ProductOptionsCmsElementResolver extends AbstractProductDetailCmsElementRe
     {
         return 'product-options';
     }
-
 
     public function enrich(CmsSlotEntity $slot, ResolverContext $resolverContext, ElementDataCollection $result): void
     {

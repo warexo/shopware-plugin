@@ -5,17 +5,17 @@ namespace Warexo\Core\Content\Product\Stock;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Content\Product\Events\InvalidateProductCache;
-use Shopware\Core\Content\Product\Stock\StockAlteration;
-use Shopware\Core\Defaults;
-use Warexo\Core\Content\Product\Quantity\DecimalQuantityFeatureDecider;
-use Warexo\Core\Content\Product\Quantity\DecimalQuantityMapper;
 use Shopware\Core\Content\Product\Stock\AbstractStockStorage;
+use Shopware\Core\Content\Product\Stock\StockAlteration;
 use Shopware\Core\Content\Product\Stock\StockDataCollection;
 use Shopware\Core\Content\Product\Stock\StockLoadRequest;
+use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Warexo\Core\Content\Product\Quantity\DecimalQuantityFeatureDecider;
+use Warexo\Core\Content\Product\Quantity\DecimalQuantityMapper;
 
 class StockStorage extends AbstractStockStorage
 {
@@ -24,8 +24,7 @@ class StockStorage extends AbstractStockStorage
         private readonly Connection $connection,
         private readonly DecimalQuantityFeatureDecider $featureDecider,
         private readonly EventDispatcherInterface $dispatcher
-    )
-    {
+    ) {
     }
 
     public function getDecorated(): AbstractStockStorage
@@ -49,7 +48,7 @@ class StockStorage extends AbstractStockStorage
             ['ids' => ArrayParameterType::BINARY]
         );
 
-        foreach($stockData as $productId => $data) {
+        foreach ($stockData as $productId => $data) {
             if (!isset($stocks[$productId])) {
                 continue;
             }
@@ -59,6 +58,7 @@ class StockStorage extends AbstractStockStorage
             $data->decimalMaxPurchase = $stocks[$productId]['max_purchase'];
             $data->decimalPurchaseSteps = $stocks[$productId]['purchase_steps'];
         }
+
         return $stockData;
     }
 

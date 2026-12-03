@@ -1,10 +1,10 @@
-import columns from './columns'
-import forms from "./forms";
+import columns from './columns';
+import forms from './forms';
 
-const entity = 'warexo_product_option'
-const create = 'warexo.product.option.create'
-const detail = 'warexo.product.option.detail'
-const list = 'warexo.product.option.list'
+const entity = 'warexo_product_option';
+const create = 'warexo.product.option.create';
+const detail = 'warexo.product.option.detail';
+const list = 'warexo.product.option.list';
 
 export default {
     list: {
@@ -20,9 +20,9 @@ export default {
                 },
                 links: {
                     create,
-                    detail
-                }
-            }
+                    detail,
+                },
+            },
         },
     },
     create: {
@@ -34,13 +34,13 @@ export default {
                 forms,
                 links: {
                     list,
-                    detail
-                }
-            }
+                    detail,
+                },
+            },
         },
         meta: {
-            parentPath: list
-        }
+            parentPath: list,
+        },
     },
     detail: {
         component: 'aggro-entity-detail',
@@ -53,13 +53,13 @@ export default {
                     forms,
                     links: {
                         list,
-                        detail
-                    }
-                }
-            }
+                        detail,
+                    },
+                };
+            },
         },
         meta: {
-            parentPath: list
-        }
+            parentPath: list,
+        },
     },
 };

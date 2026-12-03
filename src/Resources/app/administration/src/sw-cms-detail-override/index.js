@@ -10,7 +10,10 @@ Shopware.Component.override('sw-cms-detail', {
         },
 
         checkRequiredSlotConfigField(slot, block) {
-            if (this.page.type === 'product_detail' && (slot.type === 'product-options')) {
+            if (
+                this.page.type === 'product_detail' &&
+                slot.type === 'product-options'
+            ) {
                 return [];
             } else {
                 return this.$super('checkRequiredSlotConfigField', slot, block);
@@ -22,7 +25,6 @@ Shopware.Component.override('sw-cms-detail', {
                 return true;
             }
             return this.$super('isProductPageElement', slot);
-        }
-
-    }
+        },
+    },
 });

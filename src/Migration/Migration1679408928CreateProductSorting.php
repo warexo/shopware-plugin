@@ -3,9 +3,9 @@
 namespace Warexo\Migration;
 
 use Doctrine\DBAL\Connection;
-use Shopware\Core\Framework\Migration\MigrationStep;
 use Shopware\Core\Content\Product\SalesChannel\Sorting\ProductSortingDefinition;
 use Shopware\Core\Defaults;
+use Shopware\Core\Framework\Migration\MigrationStep;
 use Shopware\Core\Framework\Uuid\Uuid;
 
 class Migration1679408928CreateProductSorting extends MigrationStep
@@ -28,7 +28,7 @@ class Migration1679408928CreateProductSorting extends MigrationStep
                     'field' => 'product.warexoExtension.position',  // field to sort by
                     'order' => 'asc',          // asc or desc
                     'priority' => 1,            // in which order the sorting is to applied (higher priority comes first)
-                    'naturalSorting' => 0       // apply natural sorting logic to this field
+                    'naturalSorting' => 0,       // apply natural sorting logic to this field
                 ],
             ]),
             'created_at' => (new \DateTime())->format(Defaults::STORAGE_DATE_TIME_FORMAT),

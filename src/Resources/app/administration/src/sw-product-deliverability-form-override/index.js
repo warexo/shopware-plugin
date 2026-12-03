@@ -3,10 +3,7 @@ import template from './sw-product-deliverability-form.html.twig';
 Shopware.Component.override('sw-product-deliverability-form', {
     template,
 
-    inject: [
-        'repositoryFactory',
-        'systemConfigApiService',
-    ],
+    inject: ['repositoryFactory', 'systemConfigApiService'],
 
     data() {
         return {
@@ -51,8 +48,11 @@ Shopware.Component.override('sw-product-deliverability-form', {
 
     methods: {
         async loadWarexoDecimalStockConfig() {
-            const values = await this.systemConfigApiService.getValues('AggroWarexoPlugin.config');
-            this.warexoDecimalStockEnabled = values['AggroWarexoPlugin.config.decimalstock'] === true;
+            const values = await this.systemConfigApiService.getValues(
+                'AggroWarexoPlugin.config'
+            );
+            this.warexoDecimalStockEnabled =
+                values['AggroWarexoPlugin.config.decimalstock'] === true;
         },
 
         ensureWarexoExtension() {
@@ -69,7 +69,10 @@ Shopware.Component.override('sw-product-deliverability-form', {
                 return;
             }
 
-            const warexoExtension = this.warexoProductExtensionRepository.create(Shopware.Context.api);
+            const warexoExtension =
+                this.warexoProductExtensionRepository.create(
+                    Shopware.Context.api
+                );
             warexoExtension.productId = this.product.id;
             warexoExtension.position = 0;
             warexoExtension.stock = null;
@@ -83,7 +86,10 @@ Shopware.Component.override('sw-product-deliverability-form', {
                 return;
             }
 
-            if (!this.product.extensions || typeof this.product.extensions !== 'object') {
+            if (
+                !this.product.extensions ||
+                typeof this.product.extensions !== 'object'
+            ) {
                 this.product.extensions = {};
             }
 

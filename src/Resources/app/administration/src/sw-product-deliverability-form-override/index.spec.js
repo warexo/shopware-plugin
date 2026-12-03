@@ -5,7 +5,9 @@ function loadOverride() {
         require('./index');
     });
 
-    const registration = override.mock.calls.find(([name]) => name === 'sw-product-deliverability-form');
+    const registration = override.mock.calls.find(
+        ([name]) => name === 'sw-product-deliverability-form'
+    );
     override.mockRestore();
 
     return registration?.[1];
@@ -30,8 +32,9 @@ describe('sw-product-deliverability-form-override', () => {
 
         await component.methods.loadWarexoDecimalStockConfig.call(context);
 
-        expect(context.systemConfigApiService.getValues)
-            .toHaveBeenCalledWith('AggroWarexoPlugin.config');
+        expect(context.systemConfigApiService.getValues).toHaveBeenCalledWith(
+            'AggroWarexoPlugin.config'
+        );
         expect(context.warexoDecimalStockEnabled).toBe(true);
     });
 
@@ -51,8 +54,9 @@ describe('sw-product-deliverability-form-override', () => {
 
         component.methods.ensureWarexoExtension.call(context);
 
-        expect(context.warexoProductExtensionRepository.create)
-            .toHaveBeenCalledWith(Shopware.Context.api);
+        expect(
+            context.warexoProductExtensionRepository.create
+        ).toHaveBeenCalledWith(Shopware.Context.api);
         expect(extension).toEqual({
             productId: 'product-id',
             position: 0,
@@ -61,7 +65,10 @@ describe('sw-product-deliverability-form-override', () => {
             maxPurchase: null,
             purchaseSteps: null,
         });
-        expect(product.addExtension).toHaveBeenCalledWith('warexoExtension', extension);
+        expect(product.addExtension).toHaveBeenCalledWith(
+            'warexoExtension',
+            extension
+        );
     });
 
     it('keeps an existing extension and fills a missing product id', () => {

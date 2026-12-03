@@ -12,23 +12,25 @@ export default [
                         ref: 'name',
                         config: {
                             label: 'warexo.product-option.detail.basics.cards.general.name.label',
-                            placeholder: 'warexo.product-option.detail.basics.cards.general.name.placeholder',
-                            required: true
-                        }
+                            placeholder:
+                                'warexo.product-option.detail.basics.cards.general.name.placeholder',
+                            required: true,
+                        },
                     },
                     {
                         ref: 'ident',
                         config: {
                             label: 'warexo.product-option.detail.basics.cards.general.ident.label',
-                            placeholder: 'warexo.product-option.detail.basics.cards.general.ident.placeholder',
-                        }
+                            placeholder:
+                                'warexo.product-option.detail.basics.cards.general.ident.placeholder',
+                        },
                     },
                     {
                         ref: 'position',
                         type: 'int',
                         config: {
                             label: 'warexo.product-option.detail.basics.cards.general.position.label',
-                        }
+                        },
                     },
                     {
                         ref: 'displayType',
@@ -37,13 +39,22 @@ export default [
                         config: {
                             label: 'warexo.product-option.detail.basics.cards.general.displayType.label',
                             options: [
-                                { value: 'text', 'label': 'warexo.product-option.detail.basics.cards.general.displayType.fixed' },
-                                { value: 'select', 'label': 'warexo.product-option.detail.basics.cards.general.displayType.select' },
-                                { value: 'color', 'label': 'warexo.product-option.detail.basics.cards.general.displayType.color' }
-                            ]
-                        }
-                    }
-                ]
+                                {
+                                    value: 'text',
+                                    label: 'warexo.product-option.detail.basics.cards.general.displayType.fixed',
+                                },
+                                {
+                                    value: 'select',
+                                    label: 'warexo.product-option.detail.basics.cards.general.displayType.select',
+                                },
+                                {
+                                    value: 'color',
+                                    label: 'warexo.product-option.detail.basics.cards.general.displayType.color',
+                                },
+                            ],
+                        },
+                    },
+                ],
             },
             {
                 title: 'warexo.product-option.detail.basics.cards.description.title',
@@ -53,11 +64,11 @@ export default [
                     {
                         ref: 'description',
                         type: 'textarea',
-                        config: {}
-                    }
-                ]
-            }
-        ]
+                        config: {},
+                    },
+                ],
+            },
+        ],
     },
     {
         title: 'warexo.product-option.detail.options.title',
@@ -91,41 +102,41 @@ export default [
                             config: {
                                 label: 'warexo.product-option.detail.options.cards.options.name.label',
                                 required: true,
-                                validation: 'required'
-                            }
+                                validation: 'required',
+                            },
                         },
                         {
                             ref: 'position',
                             type: 'int',
                             config: {
                                 label: 'warexo.product-option.detail.options.cards.options.position.label',
-                            }
+                            },
                         },
                         {
                             ref: 'colorHexCode',
                             type: 'colorpicker',
                             config: {
                                 zIndex: 1000,
-                                label: 'warexo.product-option.detail.options.cards.options.color.label'
-                            }
+                                label: 'warexo.product-option.detail.options.cards.options.color.label',
+                            },
                         },
                         {
                             ref: 'mediaId',
                             config: {
                                 componentName: 'sw-media-field',
-                                label: 'warexo.product-option.detail.options.cards.options.media.label'
-                            }
+                                label: 'warexo.product-option.detail.options.cards.options.media.label',
+                            },
                         },
                         {
                             ref: 'description',
                             type: 'textarea',
                             config: {
-                                label: 'warexo.product-option.detail.options.cards.options.description.label'
-                            }
-                        }
-                    ]
-                }
-            }
-        ]
-    }
+                                label: 'warexo.product-option.detail.options.cards.options.description.label',
+                            },
+                        },
+                    ],
+                },
+            },
+        ],
+    },
 ];

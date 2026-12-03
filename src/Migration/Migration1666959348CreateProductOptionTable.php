@@ -25,10 +25,9 @@ class Migration1666959348CreateProductOptionTable extends MigrationStep
             PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

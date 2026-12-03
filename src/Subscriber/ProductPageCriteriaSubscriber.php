@@ -2,8 +2,6 @@
 
 namespace Warexo\Subscriber;
 
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\NotFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Storefront\Page\Product\ProductPageCriteriaEvent;
@@ -14,7 +12,7 @@ class ProductPageCriteriaSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            ProductPageCriteriaEvent::class => 'onProductPageCriteria'
+            ProductPageCriteriaEvent::class => 'onProductPageCriteria',
         ];
     }
 

@@ -2,7 +2,6 @@
 
 namespace Warexo\Core\Content\Cms\SalesChannel\Struct;
 
-use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\Struct\Struct;
 
 class GpsrInfoStruct extends Struct
@@ -42,7 +41,7 @@ class GpsrInfoStruct extends Struct
      */
     protected $description;
 
-     /**
+    /**
      * @var string|null
      */
     protected $url;
@@ -53,8 +52,8 @@ class GpsrInfoStruct extends Struct
     protected $importerCompany;
 
     /**
-    * @var string|null
-    */
+     * @var string|null
+     */
     protected $importerAddress;
 
     /**
@@ -231,5 +230,4 @@ class GpsrInfoStruct extends Struct
     {
         $this->responsiblePersonEmail = $responsiblePersonEmail;
     }
-
 }

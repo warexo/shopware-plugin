@@ -25,10 +25,9 @@ class Migration1666960612CreateProductOptionValueTranslationTable extends Migrat
             PRIMARY KEY (`warexo_product_option_value_id`, `language_id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<'SQL'
         ALTER TABLE `warexo_product_option_value_translation`
@@ -38,10 +37,9 @@ class Migration1666960612CreateProductOptionValueTranslationTable extends Migrat
                     ON DELETE CASCADE
                     ON UPDATE CASCADE;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<'SQL'
         ALTER TABLE `warexo_product_option_value_translation`
@@ -51,10 +49,9 @@ class Migration1666960612CreateProductOptionValueTranslationTable extends Migrat
                     ON DELETE CASCADE
                     ON UPDATE CASCADE;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

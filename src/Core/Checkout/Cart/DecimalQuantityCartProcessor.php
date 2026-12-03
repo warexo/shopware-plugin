@@ -237,8 +237,7 @@ class DecimalQuantityCartProcessor implements CartProcessorInterface
         CalculatedPrice $price,
         float $normalizedUnitPrice,
         SalesChannelContext $context
-    ): CalculatedPrice
-    {
+    ): CalculatedPrice {
         $decimalQuantity = $this->getFloat($lineItemData['decimalQuantity'] ?? null);
         if ($decimalQuantity === null) {
             $coreQuantity = $this->getPositiveInt($lineItemData['coreQuantity'] ?? null) ?? $price->getQuantity();
@@ -268,8 +267,7 @@ class DecimalQuantityCartProcessor implements CartProcessorInterface
         float $totalPrice,
         CalculatedPrice $price,
         SalesChannelContext $context
-    ): CalculatedTaxCollection
-    {
+    ): CalculatedTaxCollection {
         if ($context->getTaxState() === CartPrice::TAX_STATE_FREE) {
             return new CalculatedTaxCollection();
         }

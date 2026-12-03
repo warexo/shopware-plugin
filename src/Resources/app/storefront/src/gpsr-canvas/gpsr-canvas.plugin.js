@@ -1,14 +1,13 @@
 const { PluginBaseClass } = window;
 
 export default class GpsrCanvasPlugin extends PluginBaseClass {
-
     static options = {
         infos: null,
         labels: {
             manufacturer: 'Manufacturer',
             importer: 'Importer',
             responsiblePerson: 'Responsible Person',
-        }
+        },
     };
 
     init() {
@@ -31,10 +30,18 @@ export default class GpsrCanvasPlugin extends PluginBaseClass {
             measureContext.font = font;
 
             const rawLines = this.getRawLines(this.options.infos);
-            const wrappedLines = this.wrapLines(measureContext, rawLines, width);
+            const wrappedLines = this.wrapLines(
+                measureContext,
+                rawLines,
+                width
+            );
             const contentHeight = Math.max(
                 minHeight,
-                Math.ceil((wrappedLines.length * lineHeight) + paddingTop + paddingBottom),
+                Math.ceil(
+                    wrappedLines.length * lineHeight +
+                        paddingTop +
+                        paddingBottom
+                )
             );
 
             this.resizeCanvas(canvas, width, contentHeight, ratio);
@@ -59,38 +66,46 @@ export default class GpsrCanvasPlugin extends PluginBaseClass {
     getRawLines(infos) {
         const detailInfos = [];
         if (infos.company) {
-            detailInfos.push(...[
-                this.options.labels.manufacturer,
-                infos.company,
-                infos.address,
-                [infos.zip, infos.city, infos.country].filter(Boolean).join(' '),
-                infos.email,
-                ' '
-            ]);
+            detailInfos.push(
+                ...[
+                    this.options.labels.manufacturer,
+                    infos.company,
+                    infos.address,
+                    [infos.zip, infos.city, infos.country]
+                        .filter(Boolean)
+                        .join(' '),
+                    infos.email,
+                    ' ',
+                ]
+            );
         }
 
         if (infos.importerCompany) {
-            detailInfos.push(...[
-                this.options.labels.importer,
-                infos.importerCompany,
-                infos.importerAddress,
-                infos.importerUrl,
-                infos.importerEmail,
-                ' '
-            ]);
+            detailInfos.push(
+                ...[
+                    this.options.labels.importer,
+                    infos.importerCompany,
+                    infos.importerAddress,
+                    infos.importerUrl,
+                    infos.importerEmail,
+                    ' ',
+                ]
+            );
         }
 
         if (infos.responsiblePersonCompany) {
-            detailInfos.push(...[
-                this.options.labels.responsiblePerson,
-                infos.responsiblePersonCompany,
-                infos.responsiblePersonAddress,
-                infos.responsiblePersonEmail,
-            ]);
+            detailInfos.push(
+                ...[
+                    this.options.labels.responsiblePerson,
+                    infos.responsiblePersonCompany,
+                    infos.responsiblePersonAddress,
+                    infos.responsiblePersonEmail,
+                ]
+            );
         }
 
         if (detailInfos.length) {
-            return detailInfos.map((line) => this.normalizeLine(line));;
+            return detailInfos.map((line) => this.normalizeLine(line));
         }
 
         return this.extractLinesFromHtml(infos.description || '');
@@ -118,7 +133,10 @@ export default class GpsrCanvasPlugin extends PluginBaseClass {
                 return;
             }
 
-            if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) {
+            if (
+                node.nodeType !== Node.ELEMENT_NODE &&
+                node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE
+            ) {
                 return;
             }
 
@@ -127,8 +145,9 @@ export default class GpsrCanvasPlugin extends PluginBaseClass {
                 return;
             }
 
-            const isBlockElement = node.nodeType === Node.ELEMENT_NODE
-                && ['DIV', 'P', 'H2', 'H3'].includes(node.tagName);
+            const isBlockElement =
+                node.nodeType === Node.ELEMENT_NODE &&
+                ['DIV', 'P', 'H2', 'H3'].includes(node.tagName);
 
             if (isBlockElement && this.normalizeLine(currentLine)) {
                 pushCurrentLine();
@@ -245,5 +264,4 @@ export default class GpsrCanvasPlugin extends PluginBaseClass {
     normalizeLine(line) {
         return (line || '').replace(/\s+/g, ' ').trim();
     }
-
 }

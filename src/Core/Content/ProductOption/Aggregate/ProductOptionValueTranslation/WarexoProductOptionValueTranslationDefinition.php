@@ -10,7 +10,6 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Warexo\Core\Content\ProductOption\Aggregate\ProductOptionValue\WarexoProductOptionValueDefinition;
 
-
 class WarexoProductOptionValueTranslationDefinition extends EntityTranslationDefinition
 {
     public const ENTITY_NAME = 'warexo_product_option_value_translation';
@@ -39,11 +38,8 @@ class WarexoProductOptionValueTranslationDefinition extends EntityTranslationDef
     {
         return new FieldCollection([
             (new StringField('name', 'name'))->addFlags(new Required()),
-            (new StringField('description', 'description')),
+            new StringField('description', 'description'),
             (new CustomFields())->addFlags(new ApiAware()),
         ]);
     }
-}
-{
-
 }

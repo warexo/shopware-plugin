@@ -15,6 +15,7 @@ class WarexoProductOptionTranslationEntity extends TranslationEntity
     protected WarexoProductOptionEntity $productOption;
 
     protected ?string $name;
+
     protected ?string $description;
 
     public function getProductOptionId(): string

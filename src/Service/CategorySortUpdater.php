@@ -1,17 +1,16 @@
 <?php
 
 namespace Warexo\Service;
+
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\EntityDefinitionQueryHelper;
 use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
-use Shopware\Core\Framework\DataAbstractionLayer\Doctrine\RetryableTransaction;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
-use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\Framework\DataAbstractionLayer\Indexing\TreeUpdater;
+use Shopware\Core\Framework\Uuid\Uuid;
 
 class CategorySortUpdater extends TreeUpdater
 {
@@ -19,8 +18,7 @@ class CategorySortUpdater extends TreeUpdater
         private readonly DefinitionInstanceRegistry $registry,
         private readonly Connection $connection,
         private readonly TreeUpdater $decoratedService
-    )
-    {
+    ) {
     }
 
     public function getDecorated(): TreeUpdater
@@ -30,7 +28,7 @@ class CategorySortUpdater extends TreeUpdater
 
     public function batchUpdate(array $updateIds, string $entity, Context $context, bool $recursive = false): void
     {
-        $this->decoratedService->batchUpdate($updateIds, $entity, $context , $recursive);
+        $this->decoratedService->batchUpdate($updateIds, $entity, $context, $recursive);
 
         $updateIds = Uuid::fromHexToBytesList(array_unique($updateIds));
 
@@ -42,7 +40,6 @@ class CategorySortUpdater extends TreeUpdater
         foreach ($updateIds as $id) {
             $this->singleUpdate(Uuid::fromBytesToHex($id), $entity, $context);
         }
-
     }
 
     private function singleUpdate(string $entityId, string $entity, Context $context): void
@@ -65,7 +62,7 @@ class CategorySortUpdater extends TreeUpdater
             if ($parent === []) {
                 return;
             }
-        }else{
+        } else {
             return;
         }
 
@@ -77,7 +74,7 @@ class CategorySortUpdater extends TreeUpdater
         $children = $this->getChildren($parent, $definition, $context);
         $sortedChildren = $this->getSortedChildren($children);
 
-        foreach($children as $child) {
+        foreach ($children as $child) {
             $position = intval(array_search($child['id'], $sortedChildren));
             $extension = $this->getWarexoExtension($child['id']);
 
@@ -90,9 +87,9 @@ class CategorySortUpdater extends TreeUpdater
                         'updated_at' => (new \DateTime())->format(Defaults::STORAGE_DATE_TIME_FORMAT),
                     ]);
                 }
-            }else{
+            } else {
                 $sql = 'INSERT INTO warexo_category_extension (id, category_id, position, created_at, updated_at) VALUES (:id, :category_id, :position, :created_at, :updated_at)';
-                $this->connection->executeStatement($sql,[
+                $this->connection->executeStatement($sql, [
                     'id' => Uuid::randomBytes(),
                     'category_id' => $child['id'],
                     'position' => $position,
@@ -103,20 +100,20 @@ class CategorySortUpdater extends TreeUpdater
         }
     }
 
-    private function getSortedChildren($children) {
-
-        $firstChild = current(array_filter($children, function($child) {
+    private function getSortedChildren($children)
+    {
+        $firstChild = current(array_filter($children, function ($child) {
             return $child['after_category_id'] === null;
         }));
         if ($firstChild) {
             $sortedChildren = [$firstChild['id']];
 
-            while($nextChild = $this->findNextChild($children, $firstChild['id'])) {
+            while ($nextChild = $this->findNextChild($children, $firstChild['id'])) {
                 $sortedChildren[] = $nextChild['id'];
                 $firstChild = $nextChild;
             }
-        }else{
-            $sortedChildren = array_map(function($child) {
+        } else {
+            $sortedChildren = array_map(function ($child) {
                 return $child['id'];
             }, $children);
         }
@@ -124,8 +121,9 @@ class CategorySortUpdater extends TreeUpdater
         return $sortedChildren;
     }
 
-    private function findNextChild($children, $afterCategoryId) {
-        foreach($children as $child) {
+    private function findNextChild($children, $afterCategoryId)
+    {
+        foreach ($children as $child) {
             if ($child['after_category_id'] === $afterCategoryId) {
                 return $child;
             }
@@ -141,7 +139,7 @@ class CategorySortUpdater extends TreeUpdater
         $query->select(...$this->getFieldsToSelect($definition));
         if ($parent === []) {
             $query->andWhere('parent_id is null');
-        }else{
+        } else {
             $query->andWhere('parent_id = :id');
             $query->setParameter('id', $parent['id']);
             $this->makeQueryVersionAware($definition, Uuid::fromHexToBytes($context->getVersionId()), $query);
@@ -169,7 +167,8 @@ class CategorySortUpdater extends TreeUpdater
 
         return $fields;
     }
-    private function loadEntity(string $entity, EntityDefinition $definition, string $versionId = null): array
+
+    private function loadEntity(string $entity, EntityDefinition $definition, ?string $versionId = null): array
     {
         $query = $this->getEntityByIdQuery($entity, $definition);
         $this->makeQueryVersionAware($definition, $versionId, $query);
@@ -210,5 +209,4 @@ class CategorySortUpdater extends TreeUpdater
 
         return $query->executeQuery()->fetchAssociative();
     }
-
 }

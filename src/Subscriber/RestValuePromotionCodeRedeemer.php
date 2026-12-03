@@ -16,7 +16,9 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class RestValuePromotionCodeRedeemer implements EventSubscriberInterface
 {
-    /** @var \WeakMap<EntityWrittenEvent, array<string, array{orderId: string, restValue: float}>> */
+    /**
+     * @var \WeakMap<EntityWrittenEvent, array<string, array{orderId: string, restValue: float}>>
+     */
     private \WeakMap $remainingBalances;
 
     /**

@@ -12,6 +12,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class DecimalQuantityAddToCartFlashSubscriber implements EventSubscriberInterface
 {
     private const ADD_ROUTE = 'frontend.checkout.line-item.add';
+
     public function __construct(
         private readonly TranslatorInterface $translator
     ) {

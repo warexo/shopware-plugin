@@ -21,10 +21,9 @@ class Migration1666960592CreateProductToProductOptionTable extends MigrationStep
             PRIMARY KEY (`product_id`, `warexo_product_option_id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<'SQL'
         ALTER TABLE `warexo_product_to_product_option`
@@ -34,10 +33,9 @@ class Migration1666960592CreateProductToProductOptionTable extends MigrationStep
                     ON DELETE CASCADE
                     ON UPDATE CASCADE;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
         $sql = <<<'SQL'
         ALTER TABLE `warexo_product_to_product_option`
@@ -47,10 +45,9 @@ class Migration1666960592CreateProductToProductOptionTable extends MigrationStep
                     ON DELETE CASCADE
                     ON UPDATE CASCADE;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 

@@ -17,10 +17,9 @@ class Migration1667812743AddProductOptionDescription extends MigrationStep
         $sql = <<<SQL
         ALTER TABLE `warexo_product_option_translation` ADD `description` TEXT NULL;
         SQL;
-        try{
+        try {
             $connection->executeStatement($sql);
-        }catch (\Exception $e){
-
+        } catch (\Exception $e) {
         }
     }
 
