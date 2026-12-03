@@ -1,8 +1,8 @@
-function loadOverride() {
+async function loadOverride() {
     const override = jest.spyOn(Shopware.Component, 'override');
 
-    jest.isolateModules(() => {
-        require('./index');
+    await jest.isolateModulesAsync(async () => {
+        await import('./index');
     });
 
     const registration = override.mock.calls.find(
@@ -26,8 +26,8 @@ function createMethodContext(component, additional = {}) {
 describe('module/sw-promotion-v2-individual-codes-behavior-override', () => {
     let component;
 
-    beforeAll(() => {
-        component = loadOverride();
+    beforeAll(async () => {
+        component = await loadOverride();
     });
 
     it('adds the rest value column before the creation date', () => {

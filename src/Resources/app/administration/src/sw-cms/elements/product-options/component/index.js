@@ -1,5 +1,4 @@
 import template from './sw-cms-el-product-options.html.twig';
-import './sw-cms-el-product-options.scss';
 
 const { Component, Mixin } = Shopware;
 

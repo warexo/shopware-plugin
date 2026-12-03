@@ -1,5 +1,4 @@
 import template from './sw-cms-el-gpsr-info.html.twig';
-import './sw-cms-el-gpsr-info.scss';
 
 const { Component, Mixin } = Shopware;
 

@@ -1,8 +1,8 @@
-function loadOverride() {
+async function loadOverride() {
     const override = jest.spyOn(Shopware.Component, 'override');
 
-    jest.isolateModules(() => {
-        require('./index');
+    await jest.isolateModulesAsync(async () => {
+        await import('./index');
     });
 
     const registration = override.mock.calls.find(
@@ -16,8 +16,8 @@ function loadOverride() {
 describe('module/sw-order-line-items-grid-override', () => {
     let component;
 
-    beforeAll(() => {
-        component = loadOverride();
+    beforeAll(async () => {
+        component = await loadOverride();
     });
 
     it('registers the Shopware component override', () => {

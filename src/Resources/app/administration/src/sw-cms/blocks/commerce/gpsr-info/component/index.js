@@ -1,5 +1,4 @@
 import template from './sw-cms-block-gpsr-info.html.twig';
-import './sw-cms-block-gpsr-info.scss';
 
 const { Component } = Shopware;
 

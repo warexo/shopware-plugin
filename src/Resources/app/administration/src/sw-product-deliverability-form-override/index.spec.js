@@ -1,8 +1,8 @@
-function loadOverride() {
+async function loadOverride() {
     const override = jest.spyOn(Shopware.Component, 'override');
 
-    jest.isolateModules(() => {
-        require('./index');
+    await jest.isolateModulesAsync(async () => {
+        await import('./index');
     });
 
     const registration = override.mock.calls.find(
@@ -16,8 +16,8 @@ function loadOverride() {
 describe('sw-product-deliverability-form-override', () => {
     let component;
 
-    beforeAll(() => {
-        component = loadOverride();
+    beforeAll(async () => {
+        component = await loadOverride();
     });
 
     it('loads the decimal stock plugin configuration', async () => {

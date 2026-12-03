@@ -1,7 +1,6 @@
 import template from './sw-cms-block-product-options.html.twig';
-import './sw-cms-block-product-options.scss';
 
-const { Component, State, Store } = Shopware;
+const { Component, Store } = Shopware;
 
 /**
  * @private since v6.5.0

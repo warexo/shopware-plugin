@@ -37,7 +37,8 @@
         + .product-detail-product-option-label {
         border: 1px solid #008490;
     }
-    .product-detail-product-option-label > img {
+    .product-detail-product-option-label
+        > .product-detail-product-option-image {
         width: 100%;
         height: 100%;
         object-fit: scale-down;
