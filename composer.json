@@ -18,6 +18,34 @@
     "label": {
       "de-DE": "Warexo Connector",
       "en-GB": "Warexo Connector"
+    },
+    "description": {
+      "de-DE": "Der Warexo Connector verbindet Shopware 6 mit Warexo für den Austausch von Produkt-, Kategorie- und Bestelldaten und ergänzt den Shop um Produktoptionen.",
+      "en-GB": "The Warexo Connector integrates Shopware 6 with Warexo for synchronizing product, category and order data, and adds product options and decimal quantities."
+    },
+    "manufacturerLink": {
+      "de-DE": "https://www.aggrosoft.de",
+      "en-GB": "https://www.aggrosoft.de"
+    },
+    "supportLink": {
+      "de-DE": "https://docs.warexo.de/Installation/connector.html",
+      "en-GB": "https://docs.warexo.de/Installation/connector.html"
     }
+  },
+  "authors": [
+    {
+      "name": "Aggrosoft GmbH",
+      "homepage": "https://www.aggrosoft.de"
+    }
+  ],
+  "repositories": [
+    {
+      "type": "git",
+      "url": "https://github.com/aggrosoft/shopware-plugin-core.git"
+    }
+  ],
+  "require-dev": {
+    "shopware/elasticsearch": "~6.7.0",
+    "shopware/storefront": "~6.7.0"
   }
 }
