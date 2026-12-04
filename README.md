@@ -14,6 +14,8 @@ The Shopware-side connector for [Warexo](https://www.warexo.de/). It extends Sho
 
 Warexo initiates the data exchange through a Shopware integration. Warexo API credentials are optional and are only needed when a plugin uses the API client to call Warexo.
 
+Since 4.7.7, the connector allows existing product types to be corrected through the Sync API and other DAL writes. Shopware still validates the supplied type. When converting a digital product to a physical product on Shopware 6.7, remove any associated downloads to prevent the legacy product states updater from marking it as digital again.
+
 ## Compatibility
 
 | Shopware | Plugin version | [Shopware Plugin Core](https://github.com/aggrosoft/shopware-plugin-core) | Git branch |
